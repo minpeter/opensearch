@@ -108,13 +108,14 @@ describe("fetchUrls routing", () => {
 
     expect(results).toHaveLength(2);
     expect(
-      mockFetch.mock.calls.filter(([url]) =>
-        String(url).startsWith("https://api.fetch.tinyfish.ai")
+      mockFetch.mock.calls.filter(
+        ([url]) =>
+          new URL(String(url)).origin === "https://api.fetch.tinyfish.ai"
       )
     ).toHaveLength(1);
     expect(
-      mockFetch.mock.calls.filter(([url]) =>
-        String(url).startsWith("https://example.com/")
+      mockFetch.mock.calls.filter(
+        ([url]) => new URL(String(url)).origin === "https://example.com"
       )
     ).toHaveLength(2);
   });
@@ -157,13 +158,14 @@ describe("fetchUrls routing", () => {
       "TinyFish result for the second URL only"
     );
     expect(
-      mockFetch.mock.calls.filter(([url]) =>
-        String(url).startsWith("https://api.fetch.tinyfish.ai")
+      mockFetch.mock.calls.filter(
+        ([url]) =>
+          new URL(String(url)).origin === "https://api.fetch.tinyfish.ai"
       )
     ).toHaveLength(1);
     expect(
-      mockFetch.mock.calls.filter(([url]) =>
-        String(url).startsWith("https://example.com/")
+      mockFetch.mock.calls.filter(
+        ([url]) => new URL(String(url)).origin === "https://example.com"
       )
     ).toHaveLength(2);
   });

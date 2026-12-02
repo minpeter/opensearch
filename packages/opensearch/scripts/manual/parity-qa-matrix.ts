@@ -167,21 +167,44 @@ function runFeedScenarios(): readonly QaRecord[] {
   ];
 }
 
+function parseUrl(value: string | null): URL | null {
+  if (!value) {
+    return null;
+  }
+  try {
+    return new URL(value);
+  } catch {
+    return null;
+  }
+}
+
 function runArchiveScenario(): QaRecord {
   const targetUrl = "https://www.example.com/article";
   const candidates = [
     ampCacheUrl(targetUrl),
     ...archiveTodayUrls(targetUrl),
     waybackAvailabilityUrl(targetUrl),
-  ];
+  ]
+    .map(parseUrl)
+    .filter((url): url is URL => url !== null);
   return {
     expected: "happy",
     group: "archive",
     name: "archive-sidecar-candidates-recorded",
     ok:
-      candidates.some((url) => url.includes("cdn.ampproject.org")) &&
-      candidates.some((url) => url.includes("archive.ph/newest")) &&
-      candidates.some((url) => url.includes("archive.org/wayback")),
+      candidates.some(
+        (url) =>
+          url.hostname === "cdn.ampproject.org" ||
+          url.hostname.endsWith(".cdn.ampproject.org")
+      ) &&
+      candidates.some(
+        (url) =>
+          url.hostname === "archive.ph" && url.pathname.startsWith("/newest/")
+      ) &&
+      candidates.some(
+        (url) =>
+          url.hostname === "archive.org" && url.pathname.startsWith("/wayback/")
+      ),
     profileUsed: "archive:sidecar",
     source: "archive",
     verdict: "strong_ok",
