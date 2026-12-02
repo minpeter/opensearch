@@ -206,11 +206,22 @@ describe("local cache/archive fallback", () => {
 
     const result = await fetchLocalUrl("https://example.com/article");
 
-    const calledUrls = mockFetch.mock.calls.map(([input]) => String(input));
-    expect(calledUrls.some((url) => url.includes("archive."))).toBe(false);
-    expect(calledUrls.some((url) => url.includes("ampproject.org"))).toBe(
-      false
+    const calledHosts = mockFetch.mock.calls.map(
+      ([input]) => new URL(String(input)).hostname
     );
+    expect(
+      calledHosts.some(
+        (host) =>
+          host === "archive.org" ||
+          host.endsWith(".archive.org") ||
+          host.startsWith("archive.")
+      )
+    ).toBe(false);
+    expect(
+      calledHosts.some(
+        (host) => host === "ampproject.org" || host.endsWith(".ampproject.org")
+      )
+    ).toBe(false);
     expect(result.content).toContain("Test Heading");
   });
 
