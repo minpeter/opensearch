@@ -10,9 +10,8 @@ name: Provider Metrics Monitor
 
 on:
   schedule:
-    # Weekly, Monday 06:00 UTC. Cost ≈ providers × queries calls per run; keep the
-    # query set small. Switch to a monthly cron ("0 6 1 * *") to cut spend further.
-    - cron: "0 6 * * 1"
+    # Monthly, 1st of month at 06:00 UTC. Cost ≈ providers × queries calls per run.
+    - cron: "0 6 1 * *"
   workflow_dispatch:
     inputs:
       num_results:
@@ -165,7 +164,8 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: provider-metrics-state
-          retention-days: 90
+          # Keep slightly past 31 days so monthly runs can always restore the prior baseline/history.
+          retention-days: 35
           path: |
             packages/opensearch/provider-metrics.json
             packages/opensearch/provider-metrics.md
