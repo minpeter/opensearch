@@ -40,11 +40,11 @@ describe("runtime package boundaries", () => {
   });
 
   it("publishes only the root, node, and package metadata subpaths", () => {
-    expect(Object.keys(packageJson().exports ?? {}).sort()).toEqual([
-      ".",
-      "./node",
-      "./package.json",
-    ]);
+    expect(
+      Object.keys(packageJson().exports ?? {}).sort((a, b) =>
+        a.localeCompare(b)
+      )
+    ).toEqual([".", "./node", "./package.json"]);
   });
 
   it("does not expose internal runtime helpers from public entrypoints", async () => {
