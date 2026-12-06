@@ -82,7 +82,10 @@ jobs:
         run: pnpm run test:release
 
       - name: Test with coverage (unit only — skip integration)
-        run: pnpm run test:coverage 2>&1 | tee coverage-output.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm run test:coverage 2>&1 | tee coverage-output.txt
 
       - name: Coverage summary
         if: always()
