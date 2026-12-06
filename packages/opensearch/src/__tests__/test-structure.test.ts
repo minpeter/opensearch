@@ -112,7 +112,9 @@ describe("test structure", () => {
 
   it("keeps external response reads behind the bounded body reader", () => {
     const directReaders = listTsFilesRecursive(SOURCE_DIRECTORY)
-      .map((filePath) => relative(SOURCE_DIRECTORY, filePath))
+      .map((filePath) =>
+        relative(SOURCE_DIRECTORY, filePath).replaceAll("\\", "/")
+      )
       .filter((filePath) => !filePath.startsWith("__tests__/"))
       .filter(
         (filePath) =>

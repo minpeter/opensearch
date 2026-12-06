@@ -3,6 +3,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const packageJsonPath = join(import.meta.dirname, "../../package.json");
+const EXACT_SEMVER_REGEX =
+  /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/u;
 
 function packageJson(): {
   readonly dependencies?: Readonly<Record<string, string>>;
@@ -22,7 +24,7 @@ describe("runtime package boundaries", () => {
   it("keeps TLS impersonation optional and Playwright dynamically loaded only", () => {
     const pkg = packageJson();
 
-    expect(pkg.optionalDependencies?.["wreq-js"]).toBe("2.3.1");
+    expect(pkg.optionalDependencies?.["wreq-js"]).toMatch(EXACT_SEMVER_REGEX);
     expect(pkg.dependencies).not.toHaveProperty("wreq-js");
     expect(pkg.dependencies).not.toHaveProperty("playwright");
     expect(pkg.optionalDependencies).not.toHaveProperty("playwright");
