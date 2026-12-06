@@ -129,7 +129,7 @@ describe("buildCharts", () => {
       topK: 10,
     });
     const charts = buildCharts(report);
-    expect(Object.keys(charts).sort()).toEqual([
+    expect(Object.keys(charts).sort((a, b) => a.localeCompare(b))).toEqual([
       "latency-quality",
       "limit",
       "quality",
