@@ -68,11 +68,11 @@ importers:
   packages/opensearch:
     dependencies:
       '@cfworker/json-schema':
-        specifier: ^4.1.1
-        version: 4.1.1
+        specifier: ^4.1.7
+        version: 4.1.7
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.2
-        version: 1.32.2(@cfworker/json-schema@4.1.1)(zod@4.6.7)
+        version: 1.32.2(@cfworker/json-schema@4.1.7)(zod@4.6.7)
       '@mozilla/readability':
         specifier: ^0.6.0
         version: 0.6.0
@@ -86,14 +86,14 @@ importers:
         specifier: ^8.0.1
         version: 8.0.1
       turndown:
-        specifier: ^7.2.4
-        version: 7.2.4
+        specifier: ^7.2.5
+        version: 7.2.5
       turndown-plugin-gfm:
         specifier: ^1.0.2
         version: 1.0.2
       undici:
-        specifier: ^8.12.3
-        version: 8.12.3
+        specifier: ^8.14.0
+        version: 8.14.0
       unpdf:
         specifier: ^1.8.0
         version: 1.8.0
@@ -106,8 +106,8 @@ importers:
         version: 0.28.1
     optionalDependencies:
       wreq-js:
-        specifier: 3.0.0
-        version: 3.0.0
+        specifier: 3.3.0
+        version: 3.3.0
 
   packages/opensearch-ai-sdk:
     dependencies:
@@ -129,7 +129,7 @@ importers:
         version: link:../opensearch
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.2
-        version: 1.32.2(@cfworker/json-schema@4.1.1)(zod@4.6.7)
+        version: 1.32.2(@cfworker/json-schema@4.1.7)(zod@4.6.7)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -257,8 +257,8 @@ packages:
     resolution: {integrity: sha512-0GEz8qJWokkUVYQYRukmkSHIFNoBH8QTreeHrAFbvz1XFYc3Y+puhMs8PQ5x8GNugiC2l5jvDBXKLbBIByeSBw==}
     hasBin: true
 
-  '@cfworker/json-schema@4.1.1':
-    resolution: {integrity: sha512-gAmrUZSGtKc3AiBL71iNWxDsyUC5uMaKKGdvzYsBoTW/xi42JQHl7eKV2OYzCUqvc+D2RCcf7EXY2iCyFIk6og==}
+  '@cfworker/json-schema@4.1.7':
+    resolution: {integrity: sha512-X/SpuO5UlfOsqkKSBKSlBUjp7oO22MspkhhqeaoU8aKOF6m8SR5Lue0kX/jujURN4xEvHa0ntWA2V3/DmXqN6w==}
 
   '@clack/core@1.4.3':
     resolution: {integrity: sha512-/kr3UWNtdJfxZtPgDqUOmG2pvwlmcLGheex5yiZKdwbzZJxhV+HMNR9QNmyY5cGwTNV6LrR7Jtp+KjhUAP1qBQ==}
@@ -1043,6 +1043,64 @@ packages:
 
   '@workflow/serde@4.1.0':
     resolution: {integrity: sha512-pav4F2BoirECWR7Nf1TKt+2eETcBj7jj4cBefQ8VXQCA6NPkaKeLfj/zMgi+3zYV5ZIBT4GuUiphsj0/b9hPQQ==}
+
+  '@wreq-js/binding-android-arm64@3.3.0':
+    resolution: {integrity: sha512-R5iZe7JVKm2Sx65b5k/+xLYmY6Y57vHPiqEK4r34MVhH/76nHzv8Qi6MgGnFiwXN7PkigYYdGmO/6FwcrxE9fg==}
+    engines: {node: '>=20.0.0'}
+    cpu: [arm64]
+    os: [android]
+
+  '@wreq-js/binding-darwin-arm64@3.3.0':
+    resolution: {integrity: sha512-c9JL7JCa/W1wBRN6PveysGM2wM4yagjspvyee2Pdb4x/XmZRKprZ4krlw0YWcje4Co4gFULavv8wV2HmIP/4dw==}
+    engines: {node: '>=20.0.0'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@wreq-js/binding-darwin-x64@3.3.0':
+    resolution: {integrity: sha512-7OUF/U8GdK2ZbGtwc7CF3cjQGSu/uKZ9K6RwrjQxA8JxEM1r6NQSd4AgFQ7YxoD6JH6ggAvfoUvhtu/+VKspLQ==}
+    engines: {node: '>=20.0.0'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@wreq-js/binding-linux-arm64-gnu@3.3.0':
+    resolution: {integrity: sha512-Sw0scJ+BknffMB5qUmOu+XNYLkUTcYsdgo/o+Yf9nF+TEMCuTye0A+6CVR9UQ7IXCyy7sM33AZ74ksEOwgf7vw==}
+    engines: {node: '>=20.0.0'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@wreq-js/binding-linux-arm64-musl@3.3.0':
+    resolution: {integrity: sha512-1YcQzW2EP9/RyBSVSfh+YQQxuwAUC9mLXOz1qaAA5KSleUJAgF8BRwom3hCfCvJ8KYu9cMTjoX7U+4aVFIj8Lg==}
+    engines: {node: '>=20.0.0'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@wreq-js/binding-linux-x64-gnu@3.3.0':
+    resolution: {integrity: sha512-mr594ylTJvpOOsB5rw+uBwrXbeTyRU6x+zbDXYJXcGRE61WP06biotamtmJ4sXltQtPifyaYWNNduf2/U6oqtA==}
+    engines: {node: '>=20.0.0'}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@wreq-js/binding-linux-x64-musl@3.3.0':
+    resolution: {integrity: sha512-R0ESeqcwgX4/YSn/BHToDAGYtUintEPW20rfLWGmrUAyDcjznYeKtQ9Bz4rs/MU3FnuCHBFeqe3EOqGtIsSncg==}
+    engines: {node: '>=20.0.0'}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@wreq-js/binding-win32-arm64-msvc@3.3.0':
+    resolution: {integrity: sha512-MYIvx+gY0Mdog+Uba7TxdrCF2sSl6aJO7kqppY61aitJ+EKDivLLogXQqwt8xAulQTyhYkJImDIktr3LuCo28Q==}
+    engines: {node: '>=20.0.0'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@wreq-js/binding-win32-x64-msvc@3.3.0':
+    resolution: {integrity: sha512-J4PKjhDDQ4KKSJclAAC1jNjjdEcauHEBpoghxPVrNEJu7VPGNQOfoDLhPOT/PYWL+mgQWYIPgMUkBPJ3oAx88w==}
+    engines: {node: '>=20.0.0'}
+    cpu: [x64]
+    os: [win32]
 
   '@yuku-codegen/binding-darwin-arm64@0.5.48':
     resolution: {integrity: sha512-yo96Oef12WzqnphInfz/eexVse3+kWgfGS5g2S3rFS3dcGn1ENW9xLFDZUP9rh+yP76DOq38wBoFi1+I9+6qBg==}
@@ -2137,8 +2195,8 @@ packages:
   turndown-plugin-gfm@1.0.2:
     resolution: {integrity: sha512-vwz9tfvF7XN/jE0dGoBei3FXWuvll78ohzCZQuOb+ZjWrs3a0XhQVomJEb2Qh4VHTPNRO4GPZh0V7VRbiWwkRg==}
 
-  turndown@7.2.4:
-    resolution: {integrity: sha512-I8yFsfRzmzK0WV1pNNOA4A7y4RDfFxPRxb3t+e3ui14qSGOxGtiSP6GjeX+Y6CHb7HYaFj7ECUD7VE5kQMZWGQ==}
+  turndown@7.2.5:
+    resolution: {integrity: sha512-EKZvCCFHh8sWttpAMs10U6niZFJ2cpz8LkCPlylxoG4JcHF50J7EHnnBW3AY1qXtUMu7kDjCp7dnggB1sIbqEQ==}
     engines: {node: '>=18', npm: '>=9'}
 
   type-is@2.1.0:
@@ -2179,12 +2237,12 @@ packages:
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
-  undici@7.30.1:
-    resolution: {integrity: sha512-03KrMbjIFDWQR5RNPrSw3bd1r12JpyFQl9/yxjUbJtqkjmllqC5lFjZh6ujeuJCKr8EOQvRW872Oy/az+nLYxg==}
+  undici@7.30.3:
+    resolution: {integrity: sha512-Zlb+QdzEW3+j3Yt5GyAycC7nFHhrGQaZhK0C65WWslTvEh11sN3G5EkBkboFt+dcNZEGSFuK3XoDSq6YqmXo5Q==}
     engines: {node: '>=20.18.1'}
 
-  undici@8.12.3:
-    resolution: {integrity: sha512-+fdndUTwBP86cVjihTp21hZHo7d6oj1c/47XPA3lL8mM0XHs+C4EkcjmgRsFnFk2f/UONGDy9ItBItmXsLOQHw==}
+  undici@8.14.0:
+    resolution: {integrity: sha512-MqM6wqORYo0jb1WFUwFKZTFWFz6VeBMPj9op5Hq+RvlrQjISQCyLEfx5+/iqOLWC/LL1HliJ5t0NP1BgYpXeVQ==}
     engines: {node: '>=22.19.0'}
 
   unicode-emoji-modifier-base@1.0.0:
@@ -2338,11 +2396,9 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  wreq-js@3.0.0:
-    resolution: {integrity: sha512-RZCoRSevVPpH4A4B4MxbFGo/pVPFveWd2gbe4ENKpPWlKXEYklZSDESOjBMmrIsmnkHh+nhM4PNJvG+NL7wBPA==}
+  wreq-js@3.3.0:
+    resolution: {integrity: sha512-mC8QPmEXPrW0ARQvT2WJgwrv9ISdOiAT/9KfoWcbFvvKaLWlI7NgrAmkAt3swPwCgVlCjD/O8XmQE+M56nM9jg==}
     engines: {node: '>=20.0.0'}
-    cpu: [x64, arm64]
-    os: [darwin, linux, win32]
 
   xml-name-validator@5.0.0:
     resolution: {integrity: sha512-EvGK8EJ3DhaHfbRlETOWAS5pO9MZITeauHKJyb8wyajUfQUenkIg2MvLDTZ4T/TgIcm3HU0TFBgWWboAZ30UHg==}
@@ -2508,7 +2564,7 @@ snapshots:
     dependencies:
       css-tree: 3.2.1
 
-  '@cfworker/json-schema@4.1.1': {}
+  '@cfworker/json-schema@4.1.7': {}
 
   '@clack/core@1.4.3':
     dependencies:
@@ -2667,7 +2723,7 @@ snapshots:
 
   '@mixmark-io/domino@2.2.0': {}
 
-  '@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.1)(zod@4.6.7)':
+  '@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.7)(zod@4.6.7)':
     dependencies:
       '@hono/node-server': 2.1.11(hono@4.13.23)
       ajv: 8.20.0
@@ -2687,7 +2743,7 @@ snapshots:
       zod: 4.6.7
       zod-to-json-schema: 3.25.2(zod@4.6.7)
     optionalDependencies:
-      '@cfworker/json-schema': 4.1.1
+      '@cfworker/json-schema': 4.1.7
     transitivePeerDependencies:
       - supports-color
 
@@ -3048,6 +3104,33 @@ snapshots:
 
   '@workflow/serde@4.1.0': {}
 
+  '@wreq-js/binding-android-arm64@3.3.0':
+    optional: true
+
+  '@wreq-js/binding-darwin-arm64@3.3.0':
+    optional: true
+
+  '@wreq-js/binding-darwin-x64@3.3.0':
+    optional: true
+
+  '@wreq-js/binding-linux-arm64-gnu@3.3.0':
+    optional: true
+
+  '@wreq-js/binding-linux-arm64-musl@3.3.0':
+    optional: true
+
+  '@wreq-js/binding-linux-x64-gnu@3.3.0':
+    optional: true
+
+  '@wreq-js/binding-linux-x64-musl@3.3.0':
+    optional: true
+
+  '@wreq-js/binding-win32-arm64-msvc@3.3.0':
+    optional: true
+
+  '@wreq-js/binding-win32-x64-msvc@3.3.0':
+    optional: true
+
   '@yuku-codegen/binding-darwin-arm64@0.5.48':
     optional: true
 
@@ -3232,7 +3315,7 @@ snapshots:
       parse5: 7.3.0
       parse5-htmlparser2-tree-adapter: 7.1.0
       parse5-parser-stream: 7.1.2
-      undici: 7.30.1
+      undici: 7.30.3
       whatwg-mimetype: 4.0.0
 
   citty@0.2.2: {}
@@ -3648,7 +3731,7 @@ snapshots:
       parse5: 8.0.1
       saxes: 6.0.0
       tough-cookie: 6.0.2
-      undici: 8.12.3
+      undici: 8.14.0
       w3c-xmlserializer: 6.0.0
       webidl-conversions: 8.0.1
       whatwg-mimetype: 5.0.0
@@ -4120,7 +4203,7 @@ snapshots:
 
   turndown-plugin-gfm@1.0.2: {}
 
-  turndown@7.2.4:
+  turndown@7.2.5:
     dependencies:
       '@mixmark-io/domino': 2.2.0
 
@@ -4184,9 +4267,9 @@ snapshots:
 
   undici-types@8.9.0: {}
 
-  undici@7.30.1: {}
+  undici@7.30.3: {}
 
-  undici@8.12.3: {}
+  undici@8.14.0: {}
 
   unicode-emoji-modifier-base@1.0.0: {}
 
@@ -4291,7 +4374,17 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  wreq-js@3.0.0:
+  wreq-js@3.3.0:
+    optionalDependencies:
+      '@wreq-js/binding-android-arm64': 3.3.0
+      '@wreq-js/binding-darwin-arm64': 3.3.0
+      '@wreq-js/binding-darwin-x64': 3.3.0
+      '@wreq-js/binding-linux-arm64-gnu': 3.3.0
+      '@wreq-js/binding-linux-arm64-musl': 3.3.0
+      '@wreq-js/binding-linux-x64-gnu': 3.3.0
+      '@wreq-js/binding-linux-x64-musl': 3.3.0
+      '@wreq-js/binding-win32-arm64-msvc': 3.3.0
+      '@wreq-js/binding-win32-x64-msvc': 3.3.0
     optional: true
 
   xml-name-validator@5.0.0: {}
