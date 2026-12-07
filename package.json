@@ -35,7 +35,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
-    "@biomejs/biome": "2.5.15",
+    "@biomejs/biome": "2.6.10",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.11",
     "@types/turndown": "^5.0.6",
