@@ -71,7 +71,7 @@
     "@mozilla/readability": "^0.6.0",
     "cheerio": "^1.2.0",
     "jsdom": "^31.0.1",
-    "p-retry": "^8.0.1",
+    "p-retry": "^9.0.0",
     "turndown": "^7.2.5",
     "turndown-plugin-gfm": "^1.0.2",
     "undici": "^8.14.0",
