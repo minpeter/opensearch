@@ -1,4 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
+import { cleanupPlaywrightContext } from "../node/playwright-launch.ts";
+import type { BrowserContext } from "../node/playwright-types.ts";
 
 vi.mock("node:fs/promises", async (importOriginal) => {
   const original = await importOriginal<typeof import("node:fs/promises")>();
@@ -7,9 +9,6 @@ vi.mock("node:fs/promises", async (importOriginal) => {
     rm: vi.fn().mockRejectedValue(new Error("EPERM: cannot remove")),
   };
 });
-
-import { cleanupPlaywrightContext } from "../node/playwright-launch.ts";
-import type { BrowserContext } from "../node/playwright-types.ts";
 
 function contextWithClose(close: BrowserContext["close"]): BrowserContext {
   return { close, newPage: vi.fn(), route: vi.fn() };

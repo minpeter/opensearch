@@ -1,7 +1,8 @@
 import { load } from "cheerio";
 import type { FetchResult } from "../fetch.ts";
 import { cancelResponseBody, readResponseText } from "../response-body.ts";
-import { type FeedDraft, type FeedEntry, parseFeedXml } from "./feed-parser.ts";
+import type { FeedDraft, FeedEntry } from "./feed-parser.ts";
+import { parseFeedXml } from "./feed-parser.ts";
 import { DEFAULT_MAX_DOWNLOAD_BYTES } from "./local-options.ts";
 import { createFetchResult } from "./result.ts";
 import { transformedUrlAttempts } from "./url-transforms.ts";

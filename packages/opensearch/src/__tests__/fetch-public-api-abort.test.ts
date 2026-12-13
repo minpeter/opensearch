@@ -1,11 +1,11 @@
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, expect, it as test, vi } from "vitest";
 import { fetchViaPublicApi } from "../fetch/public-api.ts";
 
 afterEach(() => {
   vi.restoreAllMocks();
 });
 
-it("cancels a nested Hacker News response body when the caller aborts", async () => {
+test("cancels a nested Hacker News response body when the caller aborts", async () => {
   // Given
   const controller = new AbortController();
   const callerAbort = new Error("caller stopped public API fetch");

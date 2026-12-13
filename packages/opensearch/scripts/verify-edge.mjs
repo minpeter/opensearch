@@ -16,19 +16,19 @@ const ENTRY = fileURLToPath(new URL("../out/index.js", import.meta.url));
 
 // Heavy / Node-coupled modules that the edge entry must never pull in.
 const BANNED_INPUTS = [
-  /\/jsdom\//,
-  /\/unpdf\//,
-  /\/turndown\//,
-  /@mozilla\/readability\//,
-  /\/undici\//,
-  /\/local\.[cm]?js$/,
-  /\/duckduckgo\.[cm]?js$/,
+  /\/jsdom\//u,
+  /\/unpdf\//u,
+  /\/turndown\//u,
+  /@mozilla\/readability\//u,
+  /\/undici\//u,
+  /\/local\.[cm]?js$/u,
+  /\/duckduckgo\.[cm]?js$/u,
 ];
 
 const BANNED_GLOBAL_PATTERNS = [
   {
     name: "Buffer",
-    pattern: /\bBuffer\b/,
+    pattern: /\bBuffer\b/u,
   },
 ];
 

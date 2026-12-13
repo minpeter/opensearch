@@ -1,13 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import {
-  createOpenSearchWithRuntime,
-  type OpenSearchEvent,
-} from "../client.ts";
+import type { OpenSearchEvent } from "../client.ts";
+import { createOpenSearchWithRuntime } from "../client.ts";
 import { createFetchResult } from "../fetch/result.ts";
-import {
-  createOpenSearchObserver,
-  type OpenSearchOperationEvent,
-} from "../observability.ts";
+import type { OpenSearchOperationEvent } from "../observability.ts";
+import { createOpenSearchObserver } from "../observability.ts";
 import { SearchEngineError } from "../search/errors.ts";
 import type { SearchProvider, SearchResult } from "../search/types.ts";
 

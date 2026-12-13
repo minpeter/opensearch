@@ -3,15 +3,15 @@ import { describe, expect, it } from "vitest";
 import { fetchUrl } from "../fetch.ts";
 import { search } from "../search.ts";
 
-const HTML_TAG_PATTERN = /<html/i;
-const BODY_TAG_PATTERN = /<body/i;
-const DIV_TAG_PATTERN = /<div/i;
+const HTML_TAG_PATTERN = /<html/iu;
+const BODY_TAG_PATTERN = /<body/iu;
+const DIV_TAG_PATTERN = /<div/iu;
 const BLOCKED_OR_RATE_LIMIT_PATTERNS = [
-  /All search engines failed/i,
-  /Search failed across all engines/i,
-  /bot challenge/i,
-  /anomaly/i,
-  /unusual traffic/i,
+  /All search engines failed/iu,
+  /Search failed across all engines/iu,
+  /bot challenge/iu,
+  /anomaly/iu,
+  /unusual traffic/iu,
 ] as const;
 
 const isBlockedOrRateLimitedError = (error: unknown): error is Error => {

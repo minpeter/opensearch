@@ -1,19 +1,13 @@
 import { awaitAbortable, throwIfAborted } from "./abort.ts";
-import {
-  type CacheWaiter,
-  type resolveCacheOptions,
-  TtlCache,
-} from "./cache.ts";
+import type { CacheWaiter, resolveCacheOptions } from "./cache.ts";
+import { TtlCache } from "./cache.ts";
 import { assertValidMaxConcurrency } from "./fetch/concurrency.ts";
 import { requireMaxCharacters } from "./fetch/config.ts";
 import type { FetchOperations } from "./fetch/orchestration.ts";
 import type { FetchResult } from "./fetch/result.ts";
 import type { FetchOptions, FetchService } from "./fetch.ts";
-import {
-  emitCacheEvent,
-  type OpenSearchObserver,
-  observeOperation,
-} from "./observability.ts";
+import type { OpenSearchObserver } from "./observability.ts";
+import { emitCacheEvent, observeOperation } from "./observability.ts";
 
 export function createFetchServiceForOperations(
   operations: FetchOperations,

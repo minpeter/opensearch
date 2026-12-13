@@ -1,23 +1,25 @@
-import {
-  type CodeSearchResult,
-  createOpenSearch as createNodeOpenSearch,
-  type FetchResult,
-  type OpenSearchClient,
-  type OpenSearchOptions,
-  type SearchResult,
+import type {
+  CodeSearchResult,
+  FetchResult,
+  OpenSearchClient,
+  OpenSearchOptions,
+  SearchResult,
 } from "@minpeter/opensearch/node";
+import { createOpenSearch as createNodeOpenSearch } from "@minpeter/opensearch/node";
+import type {
+  CodeSearchTool as SharedCodeSearchTool,
+  CreateOpenSearch as SharedCreateOpenSearch,
+  OpenSearchToolRuntime as SharedOpenSearchToolRuntime,
+  OpenSearchToolSet as SharedOpenSearchToolSet,
+  OpenSearchToolsOptions as SharedOpenSearchToolsOptions,
+  WebFetchTool as SharedWebFetchTool,
+  WebSearchTool as SharedWebSearchTool,
+} from "./tool-factory.ts";
 import {
   createCodeSearchToolForRuntime,
   createOpenSearchToolsForRuntime,
   createWebFetchToolForRuntime,
   createWebSearchToolForRuntime,
-  type CodeSearchTool as SharedCodeSearchTool,
-  type CreateOpenSearch as SharedCreateOpenSearch,
-  type OpenSearchToolRuntime as SharedOpenSearchToolRuntime,
-  type OpenSearchToolSet as SharedOpenSearchToolSet,
-  type OpenSearchToolsOptions as SharedOpenSearchToolsOptions,
-  type WebFetchTool as SharedWebFetchTool,
-  type WebSearchTool as SharedWebSearchTool,
 } from "./tool-factory.ts";
 
 export type {
@@ -32,7 +34,6 @@ export type {
   WebFetchInput,
   WebSearchInput,
 } from "./tool-schemas.ts";
-// biome-ignore lint/performance/noBarrelFile: this package entrypoint intentionally exposes the shared code-search schemas.
 export {
   CODE_SEARCH_PROVIDER_NAMES,
   codeSearchInputSchema,

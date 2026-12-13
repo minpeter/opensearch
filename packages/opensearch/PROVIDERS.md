@@ -24,12 +24,12 @@ Columns:
 
 These are the engines that can run with no user-supplied API key:
 
-| Engine | Limit mechanism | Count param | 429 | Timeout |
-| --- | --- | --- | --- | --- |
-| DuckDuckGo (Node/full-runtime only) | none (scrape) → JSON API on block | — | blocked | 8000 |
-| Exa (MCP) | request-param | `numResults` | blocked | 8000 |
-| Ollama local (Node, opt-in) | request-param | `max_results` | blocked | 3000 |
-| Parallel (MCP) | slice | — | blocked | 8000 |
+| Engine                              | Limit mechanism                   | Count param   | 429     | Timeout |
+| ----------------------------------- | --------------------------------- | ------------- | ------- | ------- |
+| DuckDuckGo (Node/full-runtime only) | none (scrape) → JSON API on block | —             | blocked | 8000    |
+| Exa (MCP)                           | request-param                     | `numResults`  | blocked | 8000    |
+| Ollama local (Node, opt-in)         | request-param                     | `max_results` | blocked | 3000    |
+| Parallel (MCP)                      | slice                             | —             | blocked | 8000    |
 
 **SearxNG** is keyless but only added when `OPENSEARCH_SEARXNG_URLS` is set, so it
 is config-gated rather than always-on.
@@ -40,12 +40,12 @@ Measured with `pnpm bench:live` against real APIs (weekly monitor). Composite
 qualityScore blends cross-engine consensus, intrinsic heuristics, and labeled
 relevance; LIMIT rates are fractions of probes.
 
-| Engine | Success | p50 latency | qualityScore | Note |
-| --- | --- | --- | --- | --- |
-| Exa (keyed) | 1.00 | ~1.7s | 0.78 | Best keyless-adjacent quality when a key exists |
-| DuckDuckGo (keyless) | 1.00 | ~1.4s | 0.70 | Strongest always-on option; watch for bot challenges |
-| Parallel (MCP) | 1.00 | ~2.1s | 0.51 | Reliable fill, weaker relevance |
-| Firecrawl (free tier) | 0.00 | — | 0.00 | 429 on every probe; the chain falls back cleanly |
+| Engine                | Success | p50 latency | qualityScore | Note                                                 |
+| --------------------- | ------- | ----------- | ------------ | ---------------------------------------------------- |
+| Exa (keyed)           | 1.00    | ~1.7s       | 0.78         | Best keyless-adjacent quality when a key exists      |
+| DuckDuckGo (keyless)  | 1.00    | ~1.4s       | 0.70         | Strongest always-on option; watch for bot challenges |
+| Parallel (MCP)        | 1.00    | ~2.1s       | 0.51         | Reliable fill, weaker relevance                      |
+| Firecrawl (free tier) | 0.00    | —           | 0.00         | 429 on every probe; the chain falls back cleanly     |
 
 Practical guidance:
 
@@ -65,28 +65,28 @@ Practical guidance:
 
 ## Keyed providers
 
-| Engine | Count param | 429 | Key pool | Cap | Timeout |
-| --- | --- | --- | --- | --- | --- |
-| Brave | `count` | status | yes | — | 8000 |
-| Google | `num` | status | yes | **10** | 8000 |
-| Serper | `num` | status | yes | — | 8000 |
-| SerpAPI | `num` | status | yes | — | 8000 |
-| SearchAPI | `num` | status | yes | — | 8000 |
-| BrightData | `num` | status | yes | — | 8000 |
-| ScrapingBee | `nb_results` | status | yes | — | 8000 |
-| DataForSEO | `depth` | status | yes | — | 8000 |
-| Tavily | `max_results` | status | yes | — | 8000 |
-| Perplexity | `max_results` | status | yes | — | 8000 |
-| Valyu | `max_num_results` | status | yes | — | 8000 |
-| Kagi | `limit` | status | yes | — | 8000 |
-| Linkup | `limit` | status | yes | — | 8000 |
-| Firecrawl | `limit` | status | yes | — | 8000 |
-| Mojeek | `s` | status | yes | — | 8000 |
-| Ollama cloud (opt-in) | `max_results` | blocked | no | **10** | 8000 |
-| You | `count` | status | yes | — | 8000 |
-| Exa (API) | `numResults` | status | yes | — | 8000 |
-| Parallel (API) | — (objective) | status | yes | — | 8000 |
-| TinyFish | — (slice only) | flattened to `transient` | own pool | — | own constant |
+| Engine                | Count param       | 429                      | Key pool | Cap    | Timeout      |
+| --------------------- | ----------------- | ------------------------ | -------- | ------ | ------------ |
+| Brave                 | `count`           | status                   | yes      | —      | 8000         |
+| Google                | `num`             | status                   | yes      | **10** | 8000         |
+| Serper                | `num`             | status                   | yes      | —      | 8000         |
+| SerpAPI               | `num`             | status                   | yes      | —      | 8000         |
+| SearchAPI             | `num`             | status                   | yes      | —      | 8000         |
+| BrightData            | `num`             | status                   | yes      | —      | 8000         |
+| ScrapingBee           | `nb_results`      | status                   | yes      | —      | 8000         |
+| DataForSEO            | `depth`           | status                   | yes      | —      | 8000         |
+| Tavily                | `max_results`     | status                   | yes      | —      | 8000         |
+| Perplexity            | `max_results`     | status                   | yes      | —      | 8000         |
+| Valyu                 | `max_num_results` | status                   | yes      | —      | 8000         |
+| Kagi                  | `limit`           | status                   | yes      | —      | 8000         |
+| Linkup                | `limit`           | status                   | yes      | —      | 8000         |
+| Firecrawl             | `limit`           | status                   | yes      | —      | 8000         |
+| Mojeek                | `s`               | status                   | yes      | —      | 8000         |
+| Ollama cloud (opt-in) | `max_results`     | blocked                  | no       | **10** | 8000         |
+| You                   | `count`           | status                   | yes      | —      | 8000         |
+| Exa (API)             | `numResults`      | status                   | yes      | —      | 8000         |
+| Parallel (API)        | — (objective)     | status                   | yes      | —      | 8000         |
+| TinyFish              | — (slice only)    | flattened to `transient` | own pool | —      | own constant |
 
 ### DuckDuckGo anti-bot bypass
 

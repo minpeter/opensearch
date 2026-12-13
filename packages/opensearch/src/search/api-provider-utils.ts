@@ -1,8 +1,6 @@
 import { z } from "zod";
-import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "../environment.ts";
+import type { EnvironmentReader } from "../environment.ts";
+import { processEnvironmentReader } from "../environment.ts";
 import { composeAbortSignal } from "../providers/shared/abort.ts";
 import {
   createBasicAuthHeader as createSharedBasicAuthHeader,
@@ -99,7 +97,6 @@ export function createJsonSearchProvider(
           throw error;
         }
 
-        // biome-ignore lint/style/useErrorCause: SearchEngineError receives the original cause in its fourth argument
         throw new SearchEngineError(
           spec.name,
           "transient",

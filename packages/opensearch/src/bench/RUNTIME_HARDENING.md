@@ -34,17 +34,17 @@ The hypotheses were:
 All workloads run in-process with mocked providers; they perform no external
 network calls and have no timing variance.
 
-| Check | Before | After | Change |
-| --- | ---: | ---: | ---: |
-| Resolved entries after 10,000 unique inserts | 10,000 | 256 | -9,744 (-97.44%) |
-| Requests issued for `http://127.0.0.1/@admin` through a generic public-API route | 1 | 0 | eliminated |
-| 65-byte streamed body under a 64-byte limit | accepted | rejected | limit enforced |
-| Declared 1,000-byte body under a 64-byte limit | accepted | rejected before reading | limit enforced |
-| Chunked MCP response crossing a 3-byte limit | accepted by the SDK transport | rejected while streaming | limit enforced |
-| Provider calls for 5 fresh URLs with `maxEntries: 1` | 9 | 5 | -4 (-44.44%) |
-| Downstream Exa MCP calls for 3 Ollama misses | 3 single calls | 1 batch call | -2 calls (-66.67%) |
-| Next-provider calls after an HTTP 451 response | 1 | 0 | eliminated |
-| Unconsumed response bodies after one non-success discovery response | 1 | 0 | eliminated |
+| Check                                                                            |                        Before |                    After |             Change |
+| -------------------------------------------------------------------------------- | ----------------------------: | -----------------------: | -----------------: |
+| Resolved entries after 10,000 unique inserts                                     |                        10,000 |                      256 |   -9,744 (-97.44%) |
+| Requests issued for `http://127.0.0.1/@admin` through a generic public-API route |                             1 |                        0 |         eliminated |
+| 65-byte streamed body under a 64-byte limit                                      |                      accepted |                 rejected |     limit enforced |
+| Declared 1,000-byte body under a 64-byte limit                                   |                      accepted |  rejected before reading |     limit enforced |
+| Chunked MCP response crossing a 3-byte limit                                     | accepted by the SDK transport | rejected while streaming |     limit enforced |
+| Provider calls for 5 fresh URLs with `maxEntries: 1`                             |                             9 |                        5 |       -4 (-44.44%) |
+| Downstream Exa MCP calls for 3 Ollama misses                                     |                3 single calls |             1 batch call | -2 calls (-66.67%) |
+| Next-provider calls after an HTTP 451 response                                   |                             1 |                        0 |         eliminated |
+| Unconsumed response bodies after one non-success discovery response              |                             1 |                        0 |         eliminated |
 
 The cache figure is an entry-count proxy, not a heap-byte measurement. Entries
 have variable key and result sizes, so it proves bounded cardinality rather than

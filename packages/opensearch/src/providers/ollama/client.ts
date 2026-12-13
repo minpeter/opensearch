@@ -1,9 +1,6 @@
 import { z } from "zod";
-
-import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "../../environment.ts";
+import type { EnvironmentReader } from "../../environment.ts";
+import { processEnvironmentReader } from "../../environment.ts";
 import { resolveLocalBaseUrl } from "./config.ts";
 import { postOllamaJson } from "./http.ts";
 

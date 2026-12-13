@@ -208,10 +208,10 @@ function headerValue(
 
 function wildcardMatch(value: string, pattern: string): boolean {
   const escaped = pattern
-    .replace(/[.+^${}()|[\]\\]/g, "\\$&")
+    .replace(/[.+^${}()|[\]\\]/gu, "\\$&")
     .replaceAll("*", ".*")
     .replaceAll("?", ".");
-  return new RegExp(`^${escaped}$`, "i").test(value);
+  return new RegExp(`^${escaped}$`, "iu").test(value);
 }
 
 function stringArray(value: unknown): readonly string[] {

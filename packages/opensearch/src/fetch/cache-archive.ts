@@ -1,6 +1,5 @@
+import type { ArchiveCandidate, ArchiveFetcher } from "./archive-candidates.ts";
 import {
-  type ArchiveCandidate,
-  type ArchiveFetcher,
   dynamicArchiveCandidates,
   staticArchiveCandidates,
 } from "./archive-candidates.ts";

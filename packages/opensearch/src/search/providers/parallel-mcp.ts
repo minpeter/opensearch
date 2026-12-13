@@ -1,7 +1,5 @@
-import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "../../environment.ts";
+import type { EnvironmentReader } from "../../environment.ts";
+import { processEnvironmentReader } from "../../environment.ts";
 import { searchParallelMcp } from "../../providers/parallel-mcp/client.ts";
 import { getErrorMessage, SearchEngineError } from "../errors.ts";
 import { attachEngine } from "../text.ts";
@@ -35,7 +33,6 @@ export function createParallelMcpSearchProvider(
           throw error;
         }
 
-        // biome-ignore lint/style/useErrorCause: SearchEngineError receives the original cause in its fourth argument
         throw new SearchEngineError(
           "Parallel",
           classifyParallelMcpFailure(error),

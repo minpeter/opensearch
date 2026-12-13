@@ -1,9 +1,6 @@
 import { z } from "zod";
-
-import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "../../environment.ts";
+import type { EnvironmentReader } from "../../environment.ts";
+import { processEnvironmentReader } from "../../environment.ts";
 import { FIRECRAWL_TIMEOUT_MS, requestFirecrawlJson } from "./request.ts";
 
 export const OPENSEARCH_ENABLE_FIRECRAWL_ENV = "OPENSEARCH_ENABLE_FIRECRAWL";

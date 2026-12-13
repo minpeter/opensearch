@@ -1,7 +1,7 @@
-import { expect, it, vi } from "vitest";
+import { expect, it as test, vi } from "vitest";
 import { fetchViaTlsImpersonation } from "../node/tls-executor.ts";
 
-it("preserves the caller abort when the TLS loader settles after cancellation", async () => {
+test("preserves the caller abort when the TLS loader settles after cancellation", async () => {
   const controller = new AbortController();
   const callerAbort = new Error("caller stopped TLS loader");
   const loaderStarted = Promise.withResolvers<void>();
@@ -24,7 +24,7 @@ it("preserves the caller abort when the TLS loader settles after cancellation", 
   expect(loader).toHaveBeenCalledOnce();
 });
 
-it("does not start profile or request work after cancellation", async () => {
+test("does not start profile or request work after cancellation", async () => {
   const controller = new AbortController();
   const callerAbort = new Error("caller stopped profile discovery");
   const profilesResult = Promise.withResolvers<readonly string[]>();

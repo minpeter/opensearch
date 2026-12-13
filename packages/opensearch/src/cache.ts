@@ -81,6 +81,7 @@ export class TtlCache<K, V> {
     return this.get(key) !== undefined;
   }
 
+  // biome-ignore lint/style/useThisInClassMethods: waiter lifecycle is part of the TtlCache instance API
   createWaiter(signal?: AbortSignal): CacheWaiter {
     const pending = new Set<Pending<unknown>>();
     const abortResult = Promise.withResolvers<never>();
@@ -125,6 +126,7 @@ export class TtlCache<K, V> {
     return waiter;
   }
 
+  // biome-ignore lint/style/useThisInClassMethods: waiter lifecycle is part of the TtlCache instance API
   releaseWaiter(waiter: CacheWaiter): void {
     waiter.release();
     waiter.signal?.removeEventListener("abort", waiter.abort);

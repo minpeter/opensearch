@@ -1,22 +1,19 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { CfWorkerJsonSchemaValidator } from "@modelcontextprotocol/sdk/validation/cfworker";
-
-import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "../../environment.ts";
+import type { EnvironmentReader } from "../../environment.ts";
+import { processEnvironmentReader } from "../../environment.ts";
 import {
   DEFAULT_MAX_RESPONSE_BYTES,
   limitResponseBody,
 } from "../../response-body.ts";
 import { getBaseUrl } from "../shared/base-url.ts";
+import type { ExaMcpContentItem } from "./content.ts";
 import {
   createExaMcpServerUrl,
   DEFAULT_EXA_MCP_FETCH_TOOL,
   DEFAULT_EXA_MCP_SEARCH_TOOL,
   DEFAULT_EXA_MCP_SERVER_URL,
-  type ExaMcpContentItem,
   parseExaMcpContentItems,
   parseExaMcpFetchContentItems,
 } from "./content.ts";

@@ -21,7 +21,6 @@ export type {
   OpenSearchOperationEvent,
   OpenSearchProviderEvent,
 } from "./observability-events.ts";
-// biome-ignore lint/performance/noBarrelFile: observability.ts remains the single public entry after the internal split; consumers must not depend on sub-module layout.
 export { getFailureKind } from "./observability-failure.ts";
 
 let observerSequence = 0;

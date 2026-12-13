@@ -1,4 +1,5 @@
-import { type CheerioAPI, load } from "cheerio";
+import type { CheerioAPI } from "cheerio";
+import { load } from "cheerio";
 
 const MAX_FEED_ENTRIES = 5;
 

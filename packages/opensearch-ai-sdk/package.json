@@ -10,18 +10,14 @@
     "search",
     "websearch"
   ],
-  "license": "MIT",
-  "engines": {
-    "node": ">=22"
-  },
   "repository": {
     "type": "git",
     "url": "https://github.com/minpeter/opensearch",
     "directory": "packages/opensearch-ai-sdk"
   },
-  "type": "module",
-  "types": "./out/index.d.ts",
+  "license": "MIT",
   "sideEffects": false,
+  "type": "module",
   "exports": {
     "./package.json": "./package.json",
     ".": {
@@ -33,30 +29,34 @@
       "import": "./out/node.js"
     }
   },
-  "publishConfig": {
-    "access": "public",
-    "provenance": true
-  },
+  "types": "./out/index.d.ts",
   "files": [
     "out"
   ],
   "scripts": {
+    "attw": "attw --pack . --profile esm-only",
     "build": "tsdown",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
     "check": "ultracite check",
     "fix": "ultracite fix",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary",
-    "attw": "attw --pack . --profile esm-only"
-  },
-  "peerDependencies": {
-    "ai": "^6.0.0"
+    "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "@minpeter/opensearch": "^0.1.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "ai": "7.0.184"
+    "ai": "7.1.1"
+  },
+  "peerDependencies": {
+    "ai": "^6.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

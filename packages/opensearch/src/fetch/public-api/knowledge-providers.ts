@@ -1,12 +1,13 @@
 import { z } from "zod";
-import { createFetchResult, type FetchResult } from "../result.ts";
+import type { FetchResult } from "../result.ts";
+import { createFetchResult } from "../result.ts";
 import { parseArxivEntries } from "./arxiv-xml.ts";
 import { getJson, getText } from "./http.ts";
 import type { PublicApiRoute } from "./registry.ts";
 
 const ARXIV_HOST = "arxiv.org";
-const OPEN_LIBRARY_ISBN_REGEX = /^\/isbn\/([^/]+)\/?$/;
-const WIKIPEDIA_PAGE_REGEX = /^\/wiki\/(.+)$/;
+const OPEN_LIBRARY_ISBN_REGEX = /^\/isbn\/(?<isbn>[^/]+)\/?$/u;
+const WIKIPEDIA_PAGE_REGEX = /^\/wiki\/(?<page>.+)$/u;
 
 const crossrefSchema = z.object({
   message: z.object({

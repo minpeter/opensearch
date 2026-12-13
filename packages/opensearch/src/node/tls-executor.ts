@@ -2,13 +2,12 @@ import { awaitAbortable } from "../abort.ts";
 import { validateChallenge } from "../fetch/challenge.ts";
 import type { FetchAttemptTrace, FetchVerdict } from "../fetch/result.ts";
 import { ResponseSizeLimitError } from "../response-body.ts";
+import type { WreqLoader, WreqModule } from "./wreq.ts";
 import {
   defaultWreqLoader,
   fetchWreqWithRedirectPolicy,
   readWreqText,
   toHeaders,
-  type WreqLoader,
-  type WreqModule,
 } from "./wreq.ts";
 
 export type { WreqLoader } from "./wreq.ts";

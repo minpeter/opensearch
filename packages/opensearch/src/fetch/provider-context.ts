@@ -1,11 +1,7 @@
 import type { ApiKeyPool } from "../credentials/api-key-pool.ts";
 import type { EnvironmentReader } from "../environment.ts";
-import {
-  emitFallbackEvent,
-  type getFailureKind,
-  type OpenSearchObserver,
-  observeProviderAttempt,
-} from "../observability.ts";
+import type { getFailureKind, OpenSearchObserver } from "../observability.ts";
+import { emitFallbackEvent, observeProviderAttempt } from "../observability.ts";
 import { isFirecrawlEnabled } from "../providers/firecrawl/client.ts";
 import {
   isOllamaEnabled,

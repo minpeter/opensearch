@@ -1,9 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import {
-  type ApiDiscoveryRequest,
-  buildApiDiscoveryReport,
-} from "../../src/fetch/api-discovery.ts";
+import type { ApiDiscoveryRequest } from "../../src/fetch/api-discovery.ts";
+import { buildApiDiscoveryReport } from "../../src/fetch/api-discovery.ts";
 
 const OUTPUT_PATH =
   ".omo/ulw-loop/evidence/opensearch-insane-search-parity/manual-qa/playwright-api-discovery.json";

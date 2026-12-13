@@ -33,7 +33,6 @@ export async function fetchDuckDuckGoText(
     if (signal?.aborted) {
       throw signal.reason;
     }
-    // biome-ignore lint/style/useErrorCause: SearchEngineError receives the original cause in its fourth argument
     throw new SearchEngineError(
       "DuckDuckGo",
       "transient",

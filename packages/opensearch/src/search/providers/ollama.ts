@@ -1,9 +1,7 @@
+import type { EnvironmentReader } from "../../environment.ts";
+import { processEnvironmentReader } from "../../environment.ts";
+import type { OllamaSearchItem } from "../../providers/ollama/client.ts";
 import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "../../environment.ts";
-import {
-  type OllamaSearchItem,
   ollamaCloudSearch,
   ollamaLocalSearch,
 } from "../../providers/ollama/client.ts";

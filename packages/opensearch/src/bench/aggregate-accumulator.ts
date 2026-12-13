@@ -11,7 +11,7 @@ import type {
 } from "./types.ts";
 
 const LATENCY_CONFIDENCE_MIN_SAMPLES = 10;
-const RATE_LIMIT_MESSAGE_PATTERN = /429|rate.?limit|too many requests/i;
+const RATE_LIMIT_MESSAGE_PATTERN = /429|rate.?limit|too many requests/iu;
 
 export type Accumulator = ReturnType<typeof newAccumulator>;
 

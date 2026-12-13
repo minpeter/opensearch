@@ -1,12 +1,13 @@
 import { z } from "zod";
-import { createFetchResult, type FetchResult } from "../result.ts";
+import type { FetchResult } from "../result.ts";
+import { createFetchResult } from "../result.ts";
 import { getJson } from "./http.ts";
 import type { PublicApiRoute } from "./registry.ts";
 
 const X_HOSTS = new Set(["x.com", "twitter.com"]);
-const STATUS_PATH_REGEX = /^\/([^/]+)\/status\/(\d+)/;
-const HTML_TAG_REGEX = /<[^>]+>/g;
-const HTML_SPACE_REGEX = /\s+/g;
+const STATUS_PATH_REGEX = /^\/(?<user>[^/]+)\/status\/(?<id>\d+)/u;
+const HTML_TAG_REGEX = /<[^>]+>/gu;
+const HTML_SPACE_REGEX = /\s+/gu;
 const HTML_ENTITIES = {
   "&#39;": "'",
   "&amp;": "&",

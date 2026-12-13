@@ -1,6 +1,8 @@
 import { lookup } from "node:dns";
-import { BlockList, isIP, type LookupFunction } from "node:net";
-import { Agent, type Dispatcher } from "undici";
+import type { LookupFunction } from "node:net";
+import { BlockList, isIP } from "node:net";
+import type { Dispatcher } from "undici";
+import { Agent } from "undici";
 import type { LocalFetchOptions } from "../fetch/local-options.ts";
 import type { FetchUrlValidator } from "../fetch/orchestration.ts";
 

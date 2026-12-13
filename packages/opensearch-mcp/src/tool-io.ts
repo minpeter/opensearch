@@ -1,9 +1,9 @@
-import {
-  CODE_SEARCH_PROVIDER_NAMES,
-  type CodeSearchOptions,
-  type CodeSearchResult,
-  type FetchResult,
+import type {
+  CodeSearchOptions,
+  CodeSearchResult,
+  FetchResult,
 } from "@minpeter/opensearch";
+import { CODE_SEARCH_PROVIDER_NAMES } from "@minpeter/opensearch";
 import { z } from "zod";
 
 const textContentType = "text" as const;

@@ -1,14 +1,16 @@
 import { z } from "zod";
-import { createFetchResult, type FetchResult } from "../result.ts";
+import type { FetchResult } from "../result.ts";
+import { createFetchResult } from "../result.ts";
 import { getJson } from "./http.ts";
 import type { PublicApiRoute } from "./registry.ts";
 
 const MAX_REDDIT_COMMENTS = 8;
 const MAX_REDDIT_LISTING_ITEMS = 10;
-const TRAILING_SLASH_REGEX = /\/$/;
-const REDDIT_HOST_REGEX = /(^|\.)reddit\.com$/;
-const SUBREDDIT_PATH_REGEX = /^\/r\/([^/]+)(?:\/(hot|new|top))?\/?$/;
-const SUBREDDIT_SEARCH_REGEX = /^\/r\/([^/]+)\/search\/?$/;
+const TRAILING_SLASH_REGEX = /\/$/u;
+const REDDIT_HOST_REGEX = /(?:^|\.)reddit\.com$/u;
+const SUBREDDIT_PATH_REGEX =
+  /^\/r\/(?<subreddit>[^/]+)(?:\/(?<sort>hot|new|top))?\/?$/u;
+const SUBREDDIT_SEARCH_REGEX = /^\/r\/(?<subreddit>[^/]+)\/search\/?$/u;
 
 const redditListingSchema = z.array(
   z.object({
@@ -142,7 +144,6 @@ function listingRequest(url: URL): RedditListingRequest | null {
     if (!(subreddit && query)) {
       return null;
     }
-    // biome-ignore assist/source/useSortedKeys: query param order matches Reddit API convention
     const params = new URLSearchParams({
       q: query,
       restrict_sr: "1",

@@ -1,12 +1,11 @@
+// biome-ignore-all lint/style/noExcessiveClassesPerFile: code-search error subclasses belong together
 import { TtlCache } from "../cache.ts";
-import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "../environment.ts";
+import type { EnvironmentReader } from "../environment.ts";
+import { processEnvironmentReader } from "../environment.ts";
+import type { OpenSearchObserver } from "../observability.ts";
 import {
   createOpenSearchObserver,
   emitCacheEvent,
-  type OpenSearchObserver,
   observeOperation,
   observeProviderAttempt,
 } from "../observability.ts";

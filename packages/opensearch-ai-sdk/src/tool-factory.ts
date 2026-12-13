@@ -1,15 +1,17 @@
 import type { ToolExecutionOptions } from "ai";
+import type {
+  CodeSearchInput,
+  CodeSearchResult,
+  WebFetchInput,
+  WebFetchResult,
+  WebSearchInput,
+  WebSearchResult,
+} from "./tool-schemas.ts";
 import {
-  type CodeSearchInput,
-  type CodeSearchResult,
   codeSearchInputSchema,
   codeSearchOutputSchema,
   DEFAULT_CODE_SEARCH_RESULT_COUNT,
   DEFAULT_SEARCH_RESULT_COUNT,
-  type WebFetchInput,
-  type WebFetchResult,
-  type WebSearchInput,
-  type WebSearchResult,
   webFetchInputSchema,
   webFetchOutputSchema,
   webSearchInputSchema,
@@ -145,7 +147,6 @@ export function createOpenSearchToolsForRuntime<
   options: OpenSearchToolsOptions<TClient, TOpenSearchOptions> = {}
 ): OpenSearchToolSet<TSearchResult, TFetchResult, TCodeSearchResult> {
   const client = resolveClient(runtime, options);
-  // biome-ignore assist/source/useSortedKeys: Tool registration order is part of the public API.
   const tools = {
     web_search: createWebSearchToolForClient(client),
     web_fetch: createWebFetchToolForClient(client),

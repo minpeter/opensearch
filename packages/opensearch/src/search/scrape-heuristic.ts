@@ -91,7 +91,10 @@ function toSnippet(text: string, title: string): string {
 function removeLeadingTitle(text: string, title: string): string {
   const escapedTitle = escapeRegExp(title);
   const separatorPattern = "(?:\\s+|\\s*[-:|·–—]\\s*)?";
-  const titlePrefixPattern = new RegExp(`^${escapedTitle}${separatorPattern}`);
+  const titlePrefixPattern = new RegExp(
+    `^${escapedTitle}${separatorPattern}`,
+    "u"
+  );
 
   let nextText = text;
 
@@ -103,5 +106,5 @@ function removeLeadingTitle(text: string, title: string): string {
 }
 
 function escapeRegExp(text: string): string {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return text.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 }

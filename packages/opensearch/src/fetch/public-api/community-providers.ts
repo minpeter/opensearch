@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { createFetchResult, type FetchResult } from "../result.ts";
+import type { FetchResult } from "../result.ts";
+import { createFetchResult } from "../result.ts";
 import { getJson, getText } from "./http.ts";
 import type { PublicApiRoute } from "./registry.ts";
 
@@ -7,8 +8,8 @@ const DEV_TO_HOST = "dev.to";
 const LOBSTERS_HOST = "lobste.rs";
 const V2EX_HOST = "www.v2ex.com";
 const NAVER_FINANCE_HOST = "finance.naver.com";
-const DEV_TO_TAG_REGEX = /^\/t\/([^/]+)\/?$/;
-const LOBSTERS_TAG_REGEX = /^\/t\/([^/]+)\/?$/;
+const DEV_TO_TAG_REGEX = /^\/t\/(?<tag>[^/]+)\/?$/u;
+const LOBSTERS_TAG_REGEX = /^\/t\/(?<tag>[^/]+)\/?$/u;
 const NAVER_ITEM_PATH = "/item/main.naver";
 
 const devToArticleSchema = z.array(

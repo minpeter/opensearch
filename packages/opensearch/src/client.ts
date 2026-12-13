@@ -5,30 +5,26 @@ import type {
   CodeSearchResult,
   CodeSearchService,
 } from "./code-search/types.ts";
-import {
-  createEnvironmentReader,
-  type OpenSearchEnvironment,
-} from "./environment.ts";
+import type { OpenSearchEnvironment } from "./environment.ts";
+import { createEnvironmentReader } from "./environment.ts";
 import type { LocalFetchOptions } from "./fetch/local-options.ts";
 import type { FetchUrlValidator } from "./fetch/orchestration.ts";
-import {
-  type CreateFetchServiceOptions,
-  createFetchService,
-  type FetchOptions,
-  type FetchResult,
-  type FetchService,
+import type {
+  CreateFetchServiceOptions,
+  FetchOptions,
+  FetchResult,
+  FetchService,
 } from "./fetch.ts";
-import {
-  createOpenSearchObserver,
-  type OpenSearchObservabilityOptions,
-} from "./observability.ts";
+import { createFetchService } from "./fetch.ts";
+import type { OpenSearchObservabilityOptions } from "./observability.ts";
+import { createOpenSearchObserver } from "./observability.ts";
 import type { SearchResult } from "./search/types.ts";
-import {
-  type CreateSearchServiceOptions,
-  createSearchService,
-  type SearchCallOptions,
-  type SearchService,
+import type {
+  CreateSearchServiceOptions,
+  SearchCallOptions,
+  SearchService,
 } from "./search.ts";
+import { createSearchService } from "./search.ts";
 
 export type { CacheOptions } from "./cache.ts";
 export type { OpenSearchEnvironment } from "./environment.ts";

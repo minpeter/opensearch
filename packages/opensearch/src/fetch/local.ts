@@ -11,16 +11,12 @@ import { runAttemptPlan } from "./attempt-planner.ts";
 import { isChallengePage } from "./challenge.ts";
 import { fetchJinaReader } from "./jina.ts";
 import { resultFromResponse } from "./local-extract.ts";
-import {
-  type LocalFetchOptions,
-  resolveLocalFetchOptions,
-} from "./local-options.ts";
-import {
-  fetchAttemptResponse,
-  fetchPage,
-  type LocalFetchContext,
-} from "./local-request.ts";
-import { createFetchResult, type FetchResult } from "./result.ts";
+import type { LocalFetchOptions } from "./local-options.ts";
+import { resolveLocalFetchOptions } from "./local-options.ts";
+import type { LocalFetchContext } from "./local-request.ts";
+import { fetchAttemptResponse, fetchPage } from "./local-request.ts";
+import type { FetchResult } from "./result.ts";
+import { createFetchResult } from "./result.ts";
 
 const SPARSE_CONTENT_THRESHOLD = 50;
 const BLOCK_STATUSES = new Set([403, 429, 503]);
@@ -69,7 +65,6 @@ async function fetchLocalUrlWithContext(
   }
 
   const reader =
-    // biome-ignore lint/suspicious/noUnnecessaryConditions: defensive fallback preserves the optional provider contract at runtime
     (
       await fetchJinaReader(url, {
         maxResponseBytes: context.options.maxDownloadBytes,

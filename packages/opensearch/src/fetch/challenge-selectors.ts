@@ -5,13 +5,13 @@ export function selectorMatches(body: string, selector: string): boolean {
   if (selector.startsWith(".")) {
     return classSelectorMatches(body, selector.slice(1));
   }
-  return new RegExp(`<${escapeRegex(selector)}(?:\\s|>|/)`, "i").test(body);
+  return new RegExp(`<${escapeRegex(selector)}(?:\\s|>|/)`, "iu").test(body);
 }
 
 function classSelectorMatches(body: string, className: string): boolean {
   const regex = new RegExp(
     `class=["'][^"']*(?:^|\\s)${escapeRegex(className)}(?:\\s|$)[^"']*["']`,
-    "i"
+    "iu"
   );
   return regex.test(body);
 }
@@ -23,11 +23,11 @@ function attributeSelectorMatches(
 ): boolean {
   const regex = new RegExp(
     `${escapeRegex(attribute)}=["']${escapeRegex(value)}["']`,
-    "i"
+    "iu"
   );
   return regex.test(body);
 }
 
 function escapeRegex(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 }

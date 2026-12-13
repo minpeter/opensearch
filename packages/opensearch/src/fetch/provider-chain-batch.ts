@@ -9,16 +9,17 @@ import {
   runLocalFetch,
   tryFetchUrlWithOllama,
 } from "./provider-chain-single.ts";
+import type { FetchPipelineContext } from "./provider-context.ts";
 import {
   assertFallbackAllowed,
   canTryOllama,
   emitFetchFallback,
-  type FetchPipelineContext,
   nextProviderAfterExa,
   nextProviderWithoutTinyFish,
   observeFetchProvider,
 } from "./provider-context.ts";
-import { createFetchResult, type FetchResult } from "./result.ts";
+import type { FetchResult } from "./result.ts";
+import { createFetchResult } from "./result.ts";
 
 export function fetchUrlsViaProviders(
   urls: string[],

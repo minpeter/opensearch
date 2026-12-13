@@ -1,17 +1,14 @@
 import { z } from "zod";
-import {
-  type ApiKeyPool,
-  createApiKeyPool,
-} from "../credentials/api-key-pool.ts";
-import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "../environment.ts";
+import type { ApiKeyPool } from "../credentials/api-key-pool.ts";
+import { createApiKeyPool } from "../credentials/api-key-pool.ts";
+import type { EnvironmentReader } from "../environment.ts";
+import { processEnvironmentReader } from "../environment.ts";
 import { composeAbortSignal } from "../providers/shared/abort.ts";
 import { ProviderHttpError } from "../providers/shared/error.ts";
 import { cancelResponseBody, readResponseJson } from "../response-body.ts";
 import { DEFAULT_MAX_CHARACTERS, EXA_API_KEY_ENV } from "./config.ts";
-import { createFetchResult, type FetchResult } from "./result.ts";
+import type { FetchResult } from "./result.ts";
+import { createFetchResult } from "./result.ts";
 
 const EXA_API_TIMEOUT_MS = 10_000;
 const EXA_CONTENTS_API_URL = "https://api.exa.ai/contents";

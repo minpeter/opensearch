@@ -9,10 +9,10 @@ For bounded cache, SSRF, response-byte, and edge bundle measurements, see
 Quantitative comparison of every search provider's **limit** and **search
 quality**, in two modes:
 
-| Mode | Command | When | Network |
-| --- | --- | --- | --- |
-| **offline** | `pnpm bench:offline` | every PR (gated) | none — deterministic fixtures |
-| **live** | `pnpm bench:live` | scheduled CI / on demand | real provider APIs |
+| Mode        | Command              | When                     | Network                       |
+| ----------- | -------------------- | ------------------------ | ----------------------------- |
+| **offline** | `pnpm bench:offline` | every PR (gated)         | none — deterministic fixtures |
+| **live**    | `pnpm bench:live`    | scheduled CI / on demand | real provider APIs            |
 
 Both produce the same `BenchReport` shape: a JSON document and a markdown table
 split into a LIMIT section and a QUALITY section.
@@ -172,18 +172,18 @@ executed this benchmark body inline because the script did not exist there; the
 after run used the checked-in command. Dependencies, workload, warm-up,
 iterations, and timeout were otherwise identical.
 
-| Workload / metric | Before | After | Change |
-| --- | ---: | ---: | ---: |
-| 10 unique repeated / provider calls | 100 | 10 | -90 (-90%) |
-| 10 unique repeated / peak concurrency | 100 | 8 | -92 (-92%) |
-| 10 unique repeated / latency mean | 5.55 ms | 10.34 ms | +4.79 ms |
-| 10 unique repeated / latency p50 / p95 | 5.58 / 5.74 ms | 10.33 / 10.43 ms | +4.75 / +4.69 ms |
-| 10 unique repeated / min / max | 5.31 / 5.86 ms | 10.28 / 10.44 ms | — |
-| 100 unique / provider calls | 100 | 100 | 0 |
-| 100 unique / peak concurrency | 100 | 8 | -92 (-92%) |
-| 100 unique / latency mean | 5.42 ms | 67.11 ms | +61.69 ms |
-| 100 unique / latency p50 / p95 | 5.34 / 5.65 ms | 67.07 / 68.21 ms | +61.73 / +62.56 ms |
-| 100 unique / min / max | 5.27 / 5.87 ms | 66.06 / 68.21 ms | — |
+| Workload / metric                      |         Before |            After |             Change |
+| -------------------------------------- | -------------: | ---------------: | -----------------: |
+| 10 unique repeated / provider calls    |            100 |               10 |         -90 (-90%) |
+| 10 unique repeated / peak concurrency  |            100 |                8 |         -92 (-92%) |
+| 10 unique repeated / latency mean      |        5.55 ms |         10.34 ms |           +4.79 ms |
+| 10 unique repeated / latency p50 / p95 | 5.58 / 5.74 ms | 10.33 / 10.43 ms |   +4.75 / +4.69 ms |
+| 10 unique repeated / min / max         | 5.31 / 5.86 ms | 10.28 / 10.44 ms |                  — |
+| 100 unique / provider calls            |            100 |              100 |                  0 |
+| 100 unique / peak concurrency          |            100 |                8 |         -92 (-92%) |
+| 100 unique / latency mean              |        5.42 ms |         67.11 ms |          +61.69 ms |
+| 100 unique / latency p50 / p95         | 5.34 / 5.65 ms | 67.07 / 68.21 ms | +61.73 / +62.56 ms |
+| 100 unique / min / max                 | 5.27 / 5.87 ms | 66.06 / 68.21 ms |                  — |
 
 Both before and after returned all 100 results in input order in every measured
 iteration. The added latency is expected: the synthetic 5 ms operations now run

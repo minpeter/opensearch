@@ -4,9 +4,9 @@ import {
   assertSafeHttpUrl,
   NetworkPolicyError,
 } from "../node/network-policy.ts";
+import type { PlaywrightLoader } from "../node/playwright-executor.ts";
 import {
   fetchViaPlaywrightFallback,
-  type PlaywrightLoader,
   playwrightFallbackEnabled,
 } from "../node/playwright-executor.ts";
 import { selectPlaywrightExecutor } from "../node/playwright-launch.ts";

@@ -96,7 +96,6 @@ export async function readResponseBytes(
     abort();
   }
   try {
-    // biome-ignore lint/suspicious/noUnnecessaryConditions: stream completion is determined by each read result
     while (true) {
       // biome-ignore lint/performance/noAwaitInLoops: readable stream chunks must be consumed sequentially
       const { done, value } = await Promise.race([

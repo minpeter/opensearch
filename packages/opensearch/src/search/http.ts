@@ -107,7 +107,6 @@ export async function fetchSearchText({
     if (error instanceof SearchEngineError) {
       throw error;
     }
-    // biome-ignore lint/style/useErrorCause: SearchEngineError receives the original cause in its fourth argument
     throw new SearchEngineError(
       engine,
       "transient",
@@ -125,7 +124,6 @@ export function parseJsonResponse(
     const parsed: unknown = JSON.parse(responseBody);
     return parsed;
   } catch (error) {
-    // biome-ignore lint/style/useErrorCause: SearchEngineError receives the original cause in its fourth argument
     throw new SearchEngineError(
       engine,
       "transient",

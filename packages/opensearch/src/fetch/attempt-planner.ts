@@ -1,10 +1,9 @@
-import { type ApiDiscoveryIntent, apiDiscoveryHint } from "./api-discovery.ts";
+import type { ApiDiscoveryIntent } from "./api-discovery.ts";
+import { apiDiscoveryHint } from "./api-discovery.ts";
 import { validateChallenge } from "./challenge.ts";
 import type { FetchAttemptTrace, FetchVerdict } from "./result.ts";
-import {
-  transformedUrlAttempts,
-  type UrlTransformName,
-} from "./url-transforms.ts";
+import type { UrlTransformName } from "./url-transforms.ts";
+import { transformedUrlAttempts } from "./url-transforms.ts";
 
 const DEFAULT_MAX_ATTEMPTS = 4;
 const HOST_RETRY_TRANSFORMS = new Set<UrlTransformName>([

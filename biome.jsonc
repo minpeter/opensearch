@@ -14,6 +14,16 @@
           }
         }
       }
+    },
+    {
+      "includes": ["**/__tests__/**", "**/*.test.ts", "**/tsdown.config.ts"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUndeclaredDependencies": "off"
+          }
+        }
+      }
     }
   ]
 }

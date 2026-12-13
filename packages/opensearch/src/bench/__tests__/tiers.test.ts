@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  assignTiers,
-  groupByTier,
-  type Tier,
-  tierFor,
-  tierScoreOf,
-} from "../tiers.ts";
+import type { Tier } from "../tiers.ts";
+import { assignTiers, groupByTier, tierFor, tierScoreOf } from "../tiers.ts";
 import type { ProviderReport } from "../types.ts";
 
 function report(

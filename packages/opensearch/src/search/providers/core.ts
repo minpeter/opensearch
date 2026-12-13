@@ -1,14 +1,10 @@
 import { z } from "zod";
 import { getApiKeyPool } from "../../credentials/api-key-pool.ts";
-import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "../../environment.ts";
+import type { EnvironmentReader } from "../../environment.ts";
+import { processEnvironmentReader } from "../../environment.ts";
 import { getHttpStatus } from "../../providers/shared/error.ts";
-import {
-  createTinyFishApiKeyPool,
-  type TinyFishApiKeyPool,
-} from "../../providers/tinyfish/api-key-pool.ts";
+import type { TinyFishApiKeyPool } from "../../providers/tinyfish/api-key-pool.ts";
+import { createTinyFishApiKeyPool } from "../../providers/tinyfish/api-key-pool.ts";
 import { searchTinyFish } from "../../providers/tinyfish/search.ts";
 import { getRandomUserAgent } from "../../user-agents.ts";
 import { createPooledSearchProvider } from "../api-key-provider.ts";

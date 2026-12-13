@@ -9,11 +9,11 @@ const GREP_MCP_URL = "https://mcp.grep.app";
 const GREP_SEARCH_TOOL = "searchGitHub";
 const MAX_SNIPPETS_PER_FILE = 5;
 
-const REPO_HEADER_REGEX = /^Repository: (.+)$/mu;
-const PATH_HEADER_REGEX = /^Path: (.+)$/mu;
-const URL_HEADER_REGEX = /^URL: (.+)$/mu;
-const LICENSE_HEADER_REGEX = /^License: (.+)$/mu;
-const SNIPPET_HEADER_REGEX = /^--- Snippet \d+ \(Line (\d+)\) ---$/;
+const REPO_HEADER_REGEX = /^Repository: (?<repo>.+)$/mu;
+const PATH_HEADER_REGEX = /^Path: (?<path>.+)$/mu;
+const URL_HEADER_REGEX = /^URL: (?<url>.+)$/mu;
+const LICENSE_HEADER_REGEX = /^License: (?<license>.+)$/mu;
+const SNIPPET_HEADER_REGEX = /^--- Snippet \d+ \(Line (?<line>\d+)\) ---$/u;
 
 export async function searchGrepMcp(
   query: string,

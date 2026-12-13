@@ -1,6 +1,7 @@
 import { createEnvironmentReader } from "../environment.ts";
 import { createFetchResult } from "../fetch/result.ts";
-import { createFetchService, type FetchResult } from "../fetch.ts";
+import type { FetchResult } from "../fetch.ts";
+import { createFetchService } from "../fetch.ts";
 
 const DEFAULT_MAX_CHARACTERS = 12_000;
 const EXPLICIT_MAX_CHARACTERS = 1000;

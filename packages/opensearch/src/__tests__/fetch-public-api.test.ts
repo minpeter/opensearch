@@ -1,8 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import {
-  createPublicApiRouter,
-  type PublicApiRoute,
-} from "../fetch/public-api/registry.ts";
+import type { PublicApiRoute } from "../fetch/public-api/registry.ts";
+import { createPublicApiRouter } from "../fetch/public-api/registry.ts";
 import { fetchViaPublicApi } from "../fetch/public-api.ts";
 
 const okJsonResponse = (body: unknown): Response =>

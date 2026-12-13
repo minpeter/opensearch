@@ -1,11 +1,7 @@
-import {
-  type ApiKeyPool,
-  getApiKeyPool,
-} from "../../credentials/api-key-pool.ts";
-import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "../../environment.ts";
+import type { ApiKeyPool } from "../../credentials/api-key-pool.ts";
+import { getApiKeyPool } from "../../credentials/api-key-pool.ts";
+import type { EnvironmentReader } from "../../environment.ts";
+import { processEnvironmentReader } from "../../environment.ts";
 
 const TINYFISH_API_KEY_ENV = "TINYFISH_API_KEY";
 

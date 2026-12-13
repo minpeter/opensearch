@@ -1,3 +1,4 @@
+// biome-ignore-all lint/style/noExcessiveClassesPerFile: search error subclasses belong together
 import { getErrorMessage as getSharedErrorMessage } from "../providers/shared/error.ts";
 import type { EngineFailureKind, SearchEngineName } from "./types.ts";
 

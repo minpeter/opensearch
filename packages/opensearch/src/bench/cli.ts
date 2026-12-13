@@ -7,7 +7,8 @@ import {
 import { dirname, join } from "node:path";
 import { SEARCH_ENGINE_NAMES } from "../search/types.ts";
 import { aggregateProbes } from "./aggregate.ts";
-import { type CliOptions, parseArgs } from "./args.ts";
+import type { CliOptions } from "./args.ts";
+import { parseArgs } from "./args.ts";
 import {
   buildOfflineReport,
   loadQueries,

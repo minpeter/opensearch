@@ -3,10 +3,8 @@ import type {
   CredentialPair,
   CredentialPairPool,
 } from "../credentials/credential-pairs.ts";
-import {
-  createJsonSearchProvider,
-  type JsonProviderRequest,
-} from "./api-provider-utils.ts";
+import type { JsonProviderRequest } from "./api-provider-utils.ts";
+import { createJsonSearchProvider } from "./api-provider-utils.ts";
 import { SearchEngineError } from "./errors.ts";
 import type {
   ParsedResult,

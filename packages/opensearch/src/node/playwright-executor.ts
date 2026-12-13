@@ -12,13 +12,13 @@ import {
   preparePlaywrightProfile,
   selectPlaywrightExecutor,
 } from "./playwright-launch.ts";
-import {
-  type BrowserContext,
-  defaultPlaywrightLoader,
-  type PlaywrightExecutorName,
-  type PlaywrightFallbackOptions,
-  type PlaywrightFallbackResult,
+import type {
+  BrowserContext,
+  PlaywrightExecutorName,
+  PlaywrightFallbackOptions,
+  PlaywrightFallbackResult,
 } from "./playwright-types.ts";
+import { defaultPlaywrightLoader } from "./playwright-types.ts";
 
 export type {
   PlaywrightDeviceClass,
