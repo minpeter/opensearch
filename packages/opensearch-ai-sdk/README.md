@@ -6,7 +6,11 @@ Vercel AI SDK tools for OpenSearch code search, web search, and page fetch.
 import { generateText } from "ai";
 import { createOpenSearchTools } from "opensearch-ai-sdk";
 const tools = createOpenSearchTools(); // code_search, web_search, web_fetch
-const { text } = await generateText({ model, prompt: "What's new in Node 22?", tools });
+const { text } = await generateText({
+  model,
+  prompt: "What's new in Node 22?",
+  tools,
+});
 ```
 
 The root entrypoint uses the edge-compatible `@minpeter/opensearch` runtime.

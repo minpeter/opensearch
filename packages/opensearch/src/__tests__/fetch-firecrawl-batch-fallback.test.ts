@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { ARTICLE_HTML, createMockResponse } from "./fetch-test-helpers.ts";
+import { fetchUrls } from "./full-runtime.ts";
 
 vi.mock("unpdf", () => ({
   extractText: vi.fn(),
@@ -14,9 +16,6 @@ vi.mock("../providers/exa-mcp/client.ts", () => ({
   fetchExaMcp,
   fetchExaMcpBatch,
 }));
-
-import { ARTICLE_HTML, createMockResponse } from "./fetch-test-helpers.ts";
-import { fetchUrls } from "./full-runtime.ts";
 
 describe("Firecrawl batch fetch fallback", () => {
   beforeEach(() => {

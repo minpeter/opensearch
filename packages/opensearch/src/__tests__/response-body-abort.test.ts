@@ -1,7 +1,7 @@
-import { expect, it, vi } from "vitest";
+import { expect, it as test, vi } from "vitest";
 import { readResponseBytes } from "../response-body.ts";
 
-it("cancels an active response body and releases its reader on caller abort", async () => {
+test("cancels an active response body and releases its reader on caller abort", async () => {
   const controller = new AbortController();
   const callerAbort = new Error("caller stopped response body");
   const readStarted = Promise.withResolvers<void>();

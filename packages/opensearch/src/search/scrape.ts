@@ -1,4 +1,5 @@
-import { type CheerioAPI, load } from "cheerio/slim";
+import type { CheerioAPI } from "cheerio/slim";
+import { load } from "cheerio/slim";
 
 import { cancelResponseBody, readResponseText } from "../response-body.ts";
 import { getErrorMessage, SearchEngineError } from "./errors.ts";
@@ -99,7 +100,6 @@ async function searchWithScrapeEngine(
     if (signal?.aborted) {
       throw signal.reason;
     }
-    // biome-ignore lint/style/useErrorCause: SearchEngineError receives the original cause in its fourth argument
     throw new SearchEngineError(
       engine.name,
       "transient",
@@ -125,7 +125,6 @@ async function searchWithScrapeEngine(
     if (signal?.aborted) {
       throw signal.reason;
     }
-    // biome-ignore lint/style/useErrorCause: SearchEngineError receives the original cause in its fourth argument
     throw new SearchEngineError(
       engine.name,
       "transient",

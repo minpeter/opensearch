@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 const MAX_ROUTING_TEST_PURE_LOC = 250;
 const MAX_SERP_PROVIDER_PURE_LOC = 120;
 const MAX_SERP_REGISTRY_PURE_LOC = 80;
-const LINE_BREAK_REGEX = /\r?\n/;
+const LINE_BREAK_REGEX = /\r?\n/u;
 const LEGACY_PROVIDER_FILE_REGEX = /^providers-.+\.ts$/u;
 const SEARCH_MODULE_IMPORT_REGEX = /from\s+["'](?:\.\.\/)+search\//u;
 const DIRECT_RESPONSE_BODY_READ_REGEX =

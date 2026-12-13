@@ -1,12 +1,13 @@
 import { getFailureKind } from "../observability.ts";
+import type { FetchPipelineContext } from "./provider-context.ts";
 import {
   assertFallbackAllowed,
   emitFetchFallback,
-  type FetchPipelineContext,
   firstConfiguredFetchProvider,
   observeFetchProvider,
 } from "./provider-context.ts";
-import { createFetchResult, type FetchResult } from "./result.ts";
+import type { FetchResult } from "./result.ts";
+import { createFetchResult } from "./result.ts";
 
 export function tryFetchUrlViaExaMcp(
   url: string,

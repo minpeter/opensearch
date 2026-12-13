@@ -3,11 +3,11 @@
  * golden-label matching so that "the same URL" means the same thing everywhere.
  */
 
-const WWW_PREFIX_PATTERN = /^www\./;
-const TRAILING_SLASHES_PATTERN = /\/+$/;
-const SCHEME_PREFIX_PATTERN = /^[a-z][\w+.-]*:\/\//i;
+const WWW_PREFIX_PATTERN = /^www\./u;
+const TRAILING_SLASHES_PATTERN = /\/+$/u;
+const SCHEME_PREFIX_PATTERN = /^[a-z][\w+.-]*:\/\//iu;
 const TRACKING_PARAM_PATTERN =
-  /^(?:utm_|ref$|ref_src$|fbclid$|gclid$|gad_source$|mc_eid$|mc_cid$|igshid$|spm$)/i;
+  /^(?:utm_|ref$|ref_src$|fbclid$|gclid$|gad_source$|mc_eid$|mc_cid$|igshid$|spm$)/iu;
 const HTTP_PROTOCOLS = new Set(["http:", "https:"]);
 
 function parseUrl(raw: string): URL | null {

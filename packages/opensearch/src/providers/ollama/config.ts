@@ -1,7 +1,5 @@
-import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "../../environment.ts";
+import type { EnvironmentReader } from "../../environment.ts";
+import { processEnvironmentReader } from "../../environment.ts";
 
 export const OLLAMA_API_KEY_ENV = "OLLAMA_API_KEY";
 export const OLLAMA_HOST_ENV = "OLLAMA_HOST";
@@ -11,7 +9,7 @@ export const OPENSEARCH_DISABLE_OLLAMA_LOCAL_ENV =
 
 const DEFAULT_LOCAL_BASE_URL = "http://localhost:11434";
 
-const HAS_SCHEME_REGEX = /^https?:\/\//i;
+const HAS_SCHEME_REGEX = /^https?:\/\//iu;
 const ANY_SCHEME_REGEX = /^[a-z][a-z\d+.-]*:\//iu;
 
 /**

@@ -5,8 +5,8 @@ const EXA_MCP_URL = "https://mcp.exa.ai/mcp?tools=get_code_context_exa";
 const EXA_CODE_TOOL = "get_code_context_exa";
 const DEFAULT_NUM_RESULTS = 8;
 
-const TITLE_REGEX = /^Title: (.+)$/u;
-const URL_REGEX = /^URL: (.+)$/u;
+const TITLE_REGEX = /^Title: (?<title>.+)$/u;
+const URL_REGEX = /^URL: (?<url>.+)$/u;
 const HIGHLIGHTS_REGEX = /^Code\/Highlights:$/u;
 const SEPARATOR_REGEX = /^\s*---\s*$/mu;
 const LEADING_SLASH_REGEX = /^\//u;

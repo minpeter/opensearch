@@ -42,11 +42,11 @@ A sample is compliant only when `content.length <= limit` and the result's
 
 ## Results
 
-| Workload | Samples | Before compliant | After compliant | Before max length | After max length | Max overflow change |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Single, explicit 1,000 | 50 | 0/50 (0%) | 50/50 (100%) | 20,000 | 1,000 | 19,000 → 0 |
-| Batch, explicit 1,000 | 100 | 0/100 (0%) | 100/100 (100%) | 20,000 | 1,000 | 19,000 → 0 |
-| Single, default 12,000 | 50 | 0/50 (0%) | 50/50 (100%) | 20,000 | 12,000 | 8,000 → 0 |
+| Workload               | Samples | Before compliant | After compliant | Before max length | After max length | Max overflow change |
+| ---------------------- | ------: | ---------------: | --------------: | ----------------: | ---------------: | ------------------: |
+| Single, explicit 1,000 |      50 |        0/50 (0%) |    50/50 (100%) |            20,000 |            1,000 |          19,000 → 0 |
+| Batch, explicit 1,000  |     100 |       0/100 (0%) |  100/100 (100%) |            20,000 |            1,000 |          19,000 → 0 |
+| Single, default 12,000 |      50 |        0/50 (0%) |    50/50 (100%) |            20,000 |           12,000 |           8,000 → 0 |
 
 All 200 measured results changed from non-compliant to compliant. Because each
 fixture has a fixed size, observed length had zero within-workload variance in

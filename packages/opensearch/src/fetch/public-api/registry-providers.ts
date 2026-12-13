@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { createFetchResult, type FetchResult } from "../result.ts";
+import type { FetchResult } from "../result.ts";
+import { createFetchResult } from "../result.ts";
 import { getJson } from "./http.ts";
 import type { PublicApiRoute } from "./registry.ts";
 
@@ -7,10 +8,11 @@ const NPM_HOST = "www.npmjs.com";
 const PYPI_HOST = "pypi.org";
 const GITHUB_HOST = "github.com";
 const WAYBACK_HOST = "web.archive.org";
-const NPM_PACKAGE_REGEX = /^\/package\/([^/]+(?:\/[^/]+)?)\/?$/;
-const PYPI_PROJECT_REGEX = /^\/project\/([^/]+)\/?$/;
-const GITHUB_RELEASES_REGEX = /^\/([^/]+)\/([^/]+)\/releases\/?$/;
-const WAYBACK_WEB_REGEX = /^\/web\/(?:\d+|\*)\/(.+)$/;
+const NPM_PACKAGE_REGEX = /^\/package\/(?<pkg>[^/]+(?:\/[^/]+)?)\/?$/u;
+const PYPI_PROJECT_REGEX = /^\/project\/(?<project>[^/]+)\/?$/u;
+const GITHUB_RELEASES_REGEX =
+  /^\/(?<owner>[^/]+)\/(?<repo>[^/]+)\/releases\/?$/u;
+const WAYBACK_WEB_REGEX = /^\/web\/(?:\d+|\*)\/(?<target>.+)$/u;
 
 const npmPackageSchema = z.object({
   description: z.string().optional(),

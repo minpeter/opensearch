@@ -26,7 +26,7 @@ import { createOpenSearch } from "@minpeter/opensearch";
 const client = createOpenSearch({ fetch: { maxConcurrency: 4 } });
 const pages = await client.fetch(
   ["https://nodejs.org", "https://www.typescriptlang.org"],
-  { maxConcurrency: 2 },
+  { maxConcurrency: 2 }
 );
 ```
 

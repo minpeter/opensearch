@@ -6,7 +6,7 @@ const sharedSourceFileUrls = [
   new URL("../tool-schemas.ts", import.meta.url),
 ] as const;
 const runtimePackageImportPattern =
-  /from\s+["']@minpeter\/opensearch(?:\/node)?["']/;
+  /from\s+["']@minpeter\/opensearch(?:\/node)?["']/u;
 
 describe("OpenSearch AI SDK import boundary", () => {
   it("keeps shared factory and schema modules runtime-neutral", () => {

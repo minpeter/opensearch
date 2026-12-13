@@ -1,7 +1,5 @@
-import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "../environment.ts";
+import type { EnvironmentReader } from "../environment.ts";
+import { processEnvironmentReader } from "../environment.ts";
 import { exaMcpFetchProvider } from "../fetch/exa-mcp-provider.ts";
 import { fetchLocalUrl } from "../fetch/local.ts";
 import { createFetchService } from "../fetch.ts";

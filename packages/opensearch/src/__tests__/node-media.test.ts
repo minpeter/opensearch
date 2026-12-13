@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { extractMediaMetadata, type YtDlpRunner } from "../node/media.ts";
+import type { YtDlpRunner } from "../node/media.ts";
+import { extractMediaMetadata } from "../node/media.ts";
 
 describe("extractMediaMetadata", () => {
   it("uses yt-dlp JSON output as a Node-only media metadata result", async () => {

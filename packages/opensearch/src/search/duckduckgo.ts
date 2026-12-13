@@ -2,10 +2,8 @@ import { runInNewContext } from "node:vm";
 import { load } from "cheerio";
 import { JSDOM } from "jsdom";
 import { z } from "zod";
-import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "../environment.ts";
+import type { EnvironmentReader } from "../environment.ts";
+import { processEnvironmentReader } from "../environment.ts";
 import { getRandomUserAgent } from "../user-agents.ts";
 import { fetchDuckDuckGoText as getText } from "./duckduckgo-http.ts";
 import { SearchEngineError } from "./errors.ts";
@@ -27,14 +25,14 @@ const POW_OPT_OUT_ENV = "OPENSEARCH_ENABLE_DUCKDUCKGO_POW";
 const CHALLENGE_MARKER = "DDG.deep.initialize";
 const CHALLENGE_MAX_BYTES = 50_000;
 const CHALLENGE_TIMEOUT_MS = 1000;
-const CAPTURED_PATTERN = /^0&jsa_hash=[a-f0-9]+&jsa=-?\d+$/;
-const LEADING_TOKEN_PREFIX = /^0&/;
+const CAPTURED_PATTERN = /^0&jsa_hash=[a-f0-9]+&jsa=-?\d+$/u;
+const LEADING_TOKEN_PREFIX = /^0&/u;
 
 const VQD_PATTERNS = [
-  /vqd="([^"]+)"/,
-  /vqd='([^']+)'/,
-  /"vqd":"([^"]+)"/,
-  /vqd=([\d-][\w-]*)&/,
+  /vqd="(?<vqd>[^"]+)"/u,
+  /vqd='(?<vqd>[^']+)'/u,
+  /"vqd":"(?<vqd>[^"]+)"/u,
+  /vqd=(?<vqd>[\d-][\w-]*)&/u,
 ] as const;
 
 type SignalSearchProvider = SearchProvider & {

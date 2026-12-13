@@ -1,5 +1,6 @@
 import { BAR, escapeXml, MUTED, svg, TRACK, textEl } from "./chart-svg.ts";
-import { groupByTier, TIER_COLORS, type TierAssignment } from "./tiers.ts";
+import type { TierAssignment } from "./tiers.ts";
+import { groupByTier, TIER_COLORS } from "./tiers.ts";
 
 export interface ScatterPoint {
   readonly color?: string;

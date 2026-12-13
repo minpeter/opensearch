@@ -10,8 +10,8 @@ const COLLECTION_PATH_MARKERS = [
   "/search",
   "/topics",
 ] as const;
-const JSON_EXTENSION_REGEX = /\.json$/i;
-const SECRET_PARAM_REGEX = /token|key|secret|password|auth|session/i;
+const JSON_EXTENSION_REGEX = /\.json$/iu;
+const SECRET_PARAM_REGEX = /token|key|secret|password|auth|session/iu;
 
 export type ApiDiscoveryIntent = "auto" | "collection" | "document";
 

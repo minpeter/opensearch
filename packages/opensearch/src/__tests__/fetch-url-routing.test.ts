@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { stubHtmlFetch } from "./fetch-test-helpers.ts";
+import { fetchUrl } from "./full-runtime.ts";
 
 vi.mock("unpdf", () => ({
   extractText: vi.fn(),
@@ -15,13 +17,6 @@ vi.mock("../providers/exa-mcp/client.ts", () => ({
   fetchExaMcpBatch,
 }));
 
-import { stubHtmlFetch } from "./fetch-test-helpers.ts";
-import { fetchUrl } from "./full-runtime.ts";
-
-afterEach(() => {
-  vi.restoreAllMocks();
-});
-
 beforeEach(() => {
   process.env.OPENSEARCH_ENABLE_EXA_MCP = "true";
   process.env.OPENSEARCH_ENABLE_FIRECRAWL = "false";
@@ -31,6 +26,10 @@ beforeEach(() => {
   fetchExaMcp.mockRejectedValue(new Error("Exa MCP unavailable"));
   fetchExaMcpBatch.mockReset();
   fetchExaMcpBatch.mockRejectedValue(new Error("Exa MCP unavailable"));
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
 });
 
 describe("fetchUrl routing", () => {

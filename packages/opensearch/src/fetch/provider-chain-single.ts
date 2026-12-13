@@ -7,18 +7,19 @@ import { fetchExaApiBatchWithPool } from "./exa-api.ts";
 import { fetchUrlViaFirecrawl } from "./firecrawl-provider.ts";
 import { tryFetchUrlViaOllama } from "./ollama-provider.ts";
 import { tryFetchUrlViaExaMcp } from "./provider-chain-exa-mcp.ts";
+import type { FetchPipelineContext } from "./provider-context.ts";
 import {
   assertFallbackAllowed,
   canTryOllama,
   emitFetchFallback,
-  type FetchPipelineContext,
   firstConfiguredFetchProvider,
   firstProviderAfterOllama,
   nextProviderAfterExa,
   nextProviderWithoutTinyFish,
   observeFetchProvider,
 } from "./provider-context.ts";
-import { createFetchResult, type FetchResult } from "./result.ts";
+import type { FetchResult } from "./result.ts";
+import { createFetchResult } from "./result.ts";
 
 export function fetchUrlViaProviders(
   url: string,
@@ -45,7 +46,6 @@ async function fetchUrlViaProvidersInternal(
   }
 
   const exaMcpEnabled =
-    // biome-ignore lint/suspicious/noUnnecessaryConditions: defensive fallback handles an optional provider supplied at runtime
     context.exaMcpFetchProvider?.isEnabled(context.env) ?? false;
   const exaMcpResult = await tryFetchUrlViaExaMcp(url, context, operationId);
   if (exaMcpResult) {

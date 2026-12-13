@@ -1,7 +1,5 @@
-import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "../environment.ts";
+import type { EnvironmentReader } from "../environment.ts";
+import { processEnvironmentReader } from "../environment.ts";
 import type { OpenSearchFailureKind } from "../observability.ts";
 import {
   ollamaCloudFetch,
@@ -14,7 +12,8 @@ import {
   readOllamaApiKey,
 } from "../providers/ollama/config.ts";
 import { DEFAULT_MAX_CHARACTERS } from "./config.ts";
-import { createFetchResult, type FetchResult } from "./result.ts";
+import type { FetchResult } from "./result.ts";
+import { createFetchResult } from "./result.ts";
 
 const SHARED_AUTH_FAILURE_STATUSES = new Set([401, 402]);
 

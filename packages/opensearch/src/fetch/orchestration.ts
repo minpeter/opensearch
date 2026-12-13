@@ -1,12 +1,10 @@
 import { createApiKeyPool } from "../credentials/api-key-pool.ts";
-import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "../environment.ts";
+import type { EnvironmentReader } from "../environment.ts";
+import { processEnvironmentReader } from "../environment.ts";
+import type { OpenSearchObserver } from "../observability.ts";
 import {
   createOpenSearchObserver,
   emitFallbackEvent,
-  type OpenSearchObserver,
   observeProviderAttempt,
 } from "../observability.ts";
 import { createTinyFishApiKeyPool } from "../providers/tinyfish/api-key-pool.ts";
@@ -19,15 +17,16 @@ import {
 } from "./config.ts";
 import { fetchUrlsViaProviders } from "./provider-chain-batch.ts";
 import { fetchUrlViaProviders } from "./provider-chain-single.ts";
-import {
-  type ExaMcpFetchProvider,
-  type FetchPipelineContext,
-  type FetchUrlValidator,
-  getFirstFetchProviderName,
-  type LocalFetch,
+import type {
+  ExaMcpFetchProvider,
+  FetchPipelineContext,
+  FetchUrlValidator,
+  LocalFetch,
 } from "./provider-context.ts";
+import { getFirstFetchProviderName } from "./provider-context.ts";
 import { fetchViaPublicApi } from "./public-api.ts";
-import { type FetchResult, limitFetchResult } from "./result.ts";
+import type { FetchResult } from "./result.ts";
+import { limitFetchResult } from "./result.ts";
 import { assertProviderSafeUrl } from "./url-policy.ts";
 
 export type {

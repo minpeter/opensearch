@@ -1,8 +1,6 @@
 import { getApiKeyPool } from "../../credentials/api-key-pool.ts";
-import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "../../environment.ts";
+import type { EnvironmentReader } from "../../environment.ts";
+import { processEnvironmentReader } from "../../environment.ts";
 import { isFirecrawlEnabled } from "../../providers/firecrawl/client.ts";
 import {
   compactProviders,

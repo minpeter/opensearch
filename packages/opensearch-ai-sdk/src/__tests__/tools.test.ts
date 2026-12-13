@@ -42,7 +42,7 @@ const toolExecutionOptions: ToolExecutionOptions<unknown> = {
   messages: [],
   toolCallId: "tool-call-test",
 };
-const clientConflictErrorPattern = /client.*openSearchOptions/i;
+const clientConflictErrorPattern = /client.*openSearchOptions/iu;
 
 const searchResult: SearchResult = {
   engine: "DuckDuckGo",
@@ -81,6 +81,7 @@ class FakeOpenSearchClient implements OpenSearchClient {
     return this.#searchCalls;
   }
 
+  // biome-ignore lint/style/useThisInClassMethods: implements OpenSearchClient test double
   codeSearch(
     _query: string,
     _options?: CodeSearchOptions

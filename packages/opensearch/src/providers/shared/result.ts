@@ -9,7 +9,7 @@ export interface ProviderResult {
 }
 
 export function cleanProviderText(text: string): string {
-  return text.replace(/\s+/g, " ").trim();
+  return text.replace(/\s+/gu, " ").trim();
 }
 
 export function stripProviderHtmlTags(text: string): string {
@@ -19,7 +19,7 @@ export function stripProviderHtmlTags(text: string): string {
     previous = current;
     current = current.replace(HTML_TAG_PATTERN, "");
   } while (current !== previous);
-  return cleanProviderText(current.replace(/[<>]/g, ""));
+  return cleanProviderText(current.replace(/[<>]/gu, ""));
 }
 
 export function truncateProviderText(text: string, maxLength: number): string {

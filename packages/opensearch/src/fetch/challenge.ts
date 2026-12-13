@@ -1,13 +1,9 @@
 import { selectorMatches } from "./challenge-selectors.ts";
 import type { FetchVerdict } from "./result.ts";
-import {
-  loadWafProfiles,
-  rankWafProfiles,
-  type WafProfile,
-  type WafProfileMatch,
-} from "./waf-profiles.ts";
+import type { WafProfile, WafProfileMatch } from "./waf-profiles.ts";
+import { loadWafProfiles, rankWafProfiles } from "./waf-profiles.ts";
 
-const TITLE_REGEX = /<title[^>]*>([\s\S]*?)<\/title>/i;
+const TITLE_REGEX = /<title[^>]*>(?<title>[\s\S]*?)<\/title>/iu;
 const CHALLENGE_BODY_THRESHOLD = 3000;
 const DEFAULT_SIZE_TOLERANCE = 20;
 const BLOCKED_STATUSES = new Set([403, 429, 430, 503]);

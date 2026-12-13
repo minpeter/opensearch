@@ -1,12 +1,12 @@
 import type { getDocumentProxy } from "unpdf";
 import { vi } from "vitest";
 
-export const H1_TAG_REGEX = /<h1>/;
-export const P_TAG_REGEX = /<p>/;
-export const DIV_TAG_REGEX = /<div>/;
-export const MD_IMAGE_REGEX = /!\[.*?\]\(.*?\)/;
-export const IMG_TAG_REGEX = /<img/;
-export const JINA_URL_REGEX = /r\.jina\.ai/;
+export const H1_TAG_REGEX = /<h1>/u;
+export const P_TAG_REGEX = /<p>/u;
+export const DIV_TAG_REGEX = /<div>/u;
+export const MD_IMAGE_REGEX = /!\[.*?\]\(.*?\)/u;
+export const IMG_TAG_REGEX = /<img/u;
+export const JINA_URL_REGEX = /r\.jina\.ai/u;
 
 type MockPdfDocument = Awaited<ReturnType<typeof getDocumentProxy>>;
 

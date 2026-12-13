@@ -1,9 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-import {
-  createOpenSearchWithRuntime,
-  type OpenSearchEvent,
-} from "../client.ts";
+import type { OpenSearchEvent } from "../client.ts";
+import { createOpenSearchWithRuntime } from "../client.ts";
 import {
   createEnvironmentReader,
   processEnvironmentReader,

@@ -44,7 +44,7 @@
     "tsdown": "^0.23.7",
     "turbo": "^2.11.14",
     "typescript": "^7.0.2",
-    "ultracite": "7.9.4",
+    "ultracite": "8.3.2",
     "vitest": "^4.1.12"
   }
 }

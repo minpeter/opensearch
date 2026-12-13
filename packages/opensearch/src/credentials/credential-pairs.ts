@@ -1,7 +1,5 @@
-import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "../environment.ts";
+import type { EnvironmentReader } from "../environment.ts";
+import { processEnvironmentReader } from "../environment.ts";
 import { readApiKeyPool } from "./api-key-pool.ts";
 
 export type CredentialPair = readonly [string, string];

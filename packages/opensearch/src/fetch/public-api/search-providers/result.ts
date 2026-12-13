@@ -1,4 +1,5 @@
-import { createFetchResult, type FetchResult } from "../../result.ts";
+import type { FetchResult } from "../../result.ts";
+import { createFetchResult } from "../../result.ts";
 
 export const SEARCH_PATH = "/search";
 

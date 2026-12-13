@@ -1,7 +1,5 @@
-import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "../../environment.ts";
+import type { EnvironmentReader } from "../../environment.ts";
+import { processEnvironmentReader } from "../../environment.ts";
 import { compactProviders } from "../api-key-provider.ts";
 import type { SearchProvider } from "../types.ts";
 import { createBrightDataProvider } from "./serp/bright-data.ts";

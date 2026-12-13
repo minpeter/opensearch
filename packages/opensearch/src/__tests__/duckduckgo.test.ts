@@ -52,6 +52,16 @@ describe("parseDuckDuckGoJson", () => {
 });
 
 describe("createDuckDuckGoProvider", () => {
+  beforeEach(() => {
+    resetSearchEnv();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    resetSearchEnv();
+  });
+
   it("does not escalate to PoW after caller cancellation", async () => {
     const reason = new Error("caller stopped");
     const controller = new AbortController();
@@ -63,16 +73,6 @@ describe("createDuckDuckGoProvider", () => {
       createDuckDuckGoProvider().search("query", 5, controller.signal)
     ).rejects.toBe(reason);
     expect(fetchSpy).not.toHaveBeenCalled();
-  });
-
-  beforeEach(() => {
-    resetSearchEnv();
-  });
-
-  afterEach(() => {
-    vi.restoreAllMocks();
-    vi.unstubAllGlobals();
-    resetSearchEnv();
   });
 
   it("escalates to the d.js PoW bypass when the html scrape is bot-blocked", async () => {

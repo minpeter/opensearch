@@ -1,12 +1,13 @@
 import { z } from "zod";
-import { createFetchResult, type FetchResult } from "../result.ts";
+import type { FetchResult } from "../result.ts";
+import { createFetchResult } from "../result.ts";
 import { getJson } from "./http.ts";
 import type { PublicApiRoute } from "./registry.ts";
 
-const PROFILE_PATH_REGEX = /^\/@([^/]+)\/?$/;
+const PROFILE_PATH_REGEX = /^\/@(?<handle>[^/]+)\/?$/u;
 const STATUS_LIMIT = 5;
-const HTML_TAG_REGEX = /<[^>]+>/g;
-const HTML_SPACE_REGEX = /\s+/g;
+const HTML_TAG_REGEX = /<[^>]+>/gu;
+const HTML_SPACE_REGEX = /\s+/gu;
 const HTML_ENTITIES = {
   "&#39;": "'",
   "&amp;": "&",

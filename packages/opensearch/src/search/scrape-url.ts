@@ -23,12 +23,12 @@ const SEARCH_ENGINE_INTERNAL_URL_RULES: Record<
 };
 
 const INTERNAL_PATH_SEGMENT_PATTERNS = [
-  /(^|\/)(account|accounts)(\/|$)/u,
-  /(^|\/)(captcha|challenge)(\/|$)/u,
-  /(^|\/)(feedback|troubleshoot|troubleshooter|troubleshooting)(\/|$)/u,
-  /(^|\/)(help|support)(\/|$)/u,
-  /(^|\/)(preferences|settings)(\/|$)/u,
-  /(^|\/)search(\/|$)/u,
+  /(?:^|\/)(?:account|accounts)(?:\/|$)/u,
+  /(?:^|\/)(?:captcha|challenge)(?:\/|$)/u,
+  /(?:^|\/)(?:feedback|troubleshoot|troubleshooter|troubleshooting)(?:\/|$)/u,
+  /(?:^|\/)(?:help|support)(?:\/|$)/u,
+  /(?:^|\/)(?:preferences|settings)(?:\/|$)/u,
+  /(?:^|\/)search(?:\/|$)/u,
 ] as const;
 
 const INTERNAL_QUERY_PARAMETER_KEYS = new Set([

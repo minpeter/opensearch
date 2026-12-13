@@ -1,17 +1,15 @@
 import pRetry from "p-retry";
 
 import { awaitAbortable, throwIfAborted } from "./abort.ts";
-
-import { type CacheOptions, resolveCacheOptions, TtlCache } from "./cache.ts";
-import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "./environment.ts";
+import type { CacheOptions } from "./cache.ts";
+import { resolveCacheOptions, TtlCache } from "./cache.ts";
+import type { EnvironmentReader } from "./environment.ts";
+import { processEnvironmentReader } from "./environment.ts";
+import type { OpenSearchObserver } from "./observability.ts";
 import {
   createOpenSearchObserver,
   emitCacheEvent,
   emitFallbackEvent,
-  type OpenSearchObserver,
   observeOperation,
   observeProviderAttempt,
 } from "./observability.ts";
@@ -21,10 +19,9 @@ import {
   SearchExecutionError,
 } from "./search/errors.ts";
 import { getSearchProviders } from "./search/providers.ts";
+import type { SearchProvider, SearchResult } from "./search/types.ts";
 import {
   SEARCH_ENGINE_NAMES as SEARCH_ENGINE_NAMES_VALUE,
-  type SearchProvider,
-  type SearchResult,
   searchResultSchema as searchResultSchemaValue,
   searchResultsSchema as searchResultsSchemaValue,
 } from "./search/types.ts";

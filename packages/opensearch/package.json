@@ -9,18 +9,14 @@
     "search",
     "websearch"
   ],
-  "license": "MIT",
-  "engines": {
-    "node": ">=22"
-  },
   "repository": {
     "type": "git",
     "url": "https://github.com/minpeter/opensearch",
     "directory": "packages/opensearch"
   },
-  "type": "module",
-  "types": "./out/index.d.ts",
+  "license": "MIT",
   "sideEffects": false,
+  "type": "module",
   "exports": {
     "./package.json": "./package.json",
     ".": {
@@ -32,38 +28,24 @@
       "import": "./out/node.js"
     }
   },
-  "publishConfig": {
-    "access": "public",
-    "provenance": true
-  },
+  "types": "./out/index.d.ts",
   "files": [
     "out"
   ],
   "scripts": {
-    "build": "tsdown",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "check": "ultracite check",
-    "fix": "ultracite fix",
-    "test": "vitest run",
-    "test:coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary --exclude 'src/__tests__/integration.test.ts'",
     "attw": "attw --pack . --profile esm-only",
     "bench": "node --experimental-strip-types src/bench/cli.ts",
     "bench:fetch-batch": "node --experimental-strip-types src/bench/fetch-batch.ts",
     "bench:fetch-limits": "node --experimental-strip-types src/bench/fetch-limits.ts",
-    "bench:offline": "node --experimental-strip-types src/bench/cli.ts --offline",
     "bench:live": "node --experimental-strip-types src/bench/cli.ts --live",
+    "bench:offline": "node --experimental-strip-types src/bench/cli.ts --offline",
+    "build": "tsdown",
+    "check": "ultracite check",
+    "fix": "ultracite fix",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary --exclude 'src/__tests__/integration.test.ts'",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "verify:edge": "node scripts/verify-edge.mjs"
-  },
-  "devDependencies": {
-    "esbuild": "^0.28.2"
-  },
-  "peerDependencies": {
-    "playwright": ">=1.56.0"
-  },
-  "peerDependenciesMeta": {
-    "playwright": {
-      "optional": true
-    }
   },
   "dependencies": {
     "@cfworker/json-schema": "^4.1.7",
@@ -78,7 +60,25 @@
     "unpdf": "^2.2.3",
     "zod": "^4.6.7"
   },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.56.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  },
   "optionalDependencies": {
     "wreq-js": "3.3.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

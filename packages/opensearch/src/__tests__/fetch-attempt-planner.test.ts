@@ -1,8 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import {
-  type AttemptExecutorInput,
-  runAttemptPlan,
-} from "../fetch/attempt-planner.ts";
+import type { AttemptExecutorInput } from "../fetch/attempt-planner.ts";
+import { runAttemptPlan } from "../fetch/attempt-planner.ts";
 
 describe("runAttemptPlan", () => {
   it("validates the first 200 response before accepting it", async () => {

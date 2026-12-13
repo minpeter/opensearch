@@ -1,11 +1,12 @@
 import { z } from "zod";
-import { createFetchResult, type FetchResult } from "../result.ts";
+import type { FetchResult } from "../result.ts";
+import { createFetchResult } from "../result.ts";
 import { getJson } from "./http.ts";
 import type { PublicApiRoute } from "./registry.ts";
 
 const BLUESKY_HOST = "bsky.app";
-const PROFILE_PATH_REGEX = /^\/profile\/([^/]+)\/?$/;
-const FEED_PATH_REGEX = /^\/profile\/([^/]+)\/feed\/?$/;
+const PROFILE_PATH_REGEX = /^\/profile\/(?<handle>[^/]+)\/?$/u;
+const FEED_PATH_REGEX = /^\/profile\/(?<handle>[^/]+)\/feed\/?$/u;
 const FEED_LIMIT = 10;
 
 const profileSchema = z.object({

@@ -1,7 +1,5 @@
-import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "../../environment.ts";
+import type { EnvironmentReader } from "../../environment.ts";
+import { processEnvironmentReader } from "../../environment.ts";
 import { searchExaMcp } from "../../providers/exa-mcp/client.ts";
 import { getErrorMessage, SearchEngineError } from "../errors.ts";
 import { attachEngine } from "../text.ts";
@@ -33,7 +31,6 @@ export function createExaMcpSearchProvider(
         if (error instanceof SearchEngineError) {
           throw error;
         }
-        // biome-ignore lint/style/useErrorCause: SearchEngineError receives the original cause in its fourth argument
         throw new SearchEngineError(
           "Exa",
           classifyExaMcpFailure(error),

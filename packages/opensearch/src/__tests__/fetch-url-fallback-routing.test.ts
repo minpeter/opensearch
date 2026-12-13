@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { stubHtmlFetch } from "./fetch-test-helpers.ts";
+import { fetchUrl, fetchUrls } from "./full-runtime.ts";
 
 vi.mock("unpdf", () => ({
   extractText: vi.fn(),
@@ -15,22 +17,12 @@ vi.mock("../providers/exa-mcp/client.ts", () => ({
   fetchExaMcpBatch,
 }));
 
-import { stubHtmlFetch } from "./fetch-test-helpers.ts";
-import { fetchUrl, fetchUrls } from "./full-runtime.ts";
-
 function getRequestBody(mockFetch: ReturnType<typeof vi.fn>): unknown {
   const init = mockFetch.mock.calls[0]?.[1];
   const body = init?.body;
 
   return typeof body === "string" ? JSON.parse(body) : undefined;
 }
-
-afterEach(() => {
-  vi.restoreAllMocks();
-  delete process.env.OPENSEARCH_ENABLE_FIRECRAWL;
-  delete process.env.FIRECRAWL_API_KEY;
-  delete process.env.OPENSEARCH_FIRECRAWL_URL;
-});
 
 beforeEach(() => {
   process.env.OPENSEARCH_ENABLE_EXA_MCP = "true";
@@ -43,6 +35,13 @@ beforeEach(() => {
   fetchExaMcp.mockRejectedValue(new Error("Exa MCP unavailable"));
   fetchExaMcpBatch.mockReset();
   fetchExaMcpBatch.mockRejectedValue(new Error("Exa MCP unavailable"));
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  delete process.env.OPENSEARCH_ENABLE_FIRECRAWL;
+  delete process.env.FIRECRAWL_API_KEY;
+  delete process.env.OPENSEARCH_FIRECRAWL_URL;
 });
 
 describe("fetchUrl fallback routing", () => {

@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { createFetchResult, type FetchResult } from "../result.ts";
+import type { FetchResult } from "../result.ts";
+import { createFetchResult } from "../result.ts";
 import { getJson } from "./http.ts";
 import type { PublicApiRoute } from "./registry.ts";
 
@@ -8,9 +9,9 @@ const STACK_EXCHANGE_HOSTS: ReadonlyMap<string, string> = new Map([
   ["superuser.com", "superuser"],
   ["serverfault.com", "serverfault"],
 ]);
-const QUESTION_PATH_REGEX = /^\/questions\/(\d+)/;
-const HTML_TAG_REGEX = /<[^>]+>/g;
-const HTML_SPACE_REGEX = /\s+/g;
+const QUESTION_PATH_REGEX = /^\/questions\/(?<id>\d+)/u;
+const HTML_TAG_REGEX = /<[^>]+>/gu;
+const HTML_SPACE_REGEX = /\s+/gu;
 const HTML_ENTITIES = {
   "&#39;": "'",
   "&amp;": "&",

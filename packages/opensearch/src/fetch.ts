@@ -1,23 +1,16 @@
-import { type CacheOptions, resolveCacheOptions } from "./cache.ts";
-import {
-  type EnvironmentReader,
-  processEnvironmentReader,
-} from "./environment.ts";
+import type { CacheOptions } from "./cache.ts";
+import { resolveCacheOptions } from "./cache.ts";
+import type { EnvironmentReader } from "./environment.ts";
+import { processEnvironmentReader } from "./environment.ts";
 import { assertValidMaxConcurrency } from "./fetch/concurrency.ts";
 import { DEFAULT_MAX_CONCURRENCY } from "./fetch/config.ts";
-import {
-  type CreateFetchOperationsOptions,
-  createFetchOperations,
-} from "./fetch/orchestration.ts";
-import {
-  type FetchResult,
-  fetchResultSchema as fetchResultSchemaValue,
-} from "./fetch/result.ts";
+import type { CreateFetchOperationsOptions } from "./fetch/orchestration.ts";
+import { createFetchOperations } from "./fetch/orchestration.ts";
+import type { FetchResult } from "./fetch/result.ts";
+import { fetchResultSchema as fetchResultSchemaValue } from "./fetch/result.ts";
 import { createFetchServiceForOperations } from "./fetch-service.ts";
-import {
-  createOpenSearchObserver,
-  type OpenSearchObserver,
-} from "./observability.ts";
+import type { OpenSearchObserver } from "./observability.ts";
+import { createOpenSearchObserver } from "./observability.ts";
 
 export type { FetchResult } from "./fetch/result.ts";
 

@@ -10,11 +10,12 @@ import { fetchJinaReader } from "./jina.ts";
 import type { LocalFetchContext } from "./local-request.ts";
 import { fetchPage } from "./local-request.ts";
 import { extractMetadata, metadataToMarkdown } from "./metadata.ts";
-import { createFetchResult, type FetchResult } from "./result.ts";
+import type { FetchResult } from "./result.ts";
+import { createFetchResult } from "./result.ts";
 
 type PdfDocument = Awaited<ReturnType<typeof getDocumentProxy>>;
 
-const IMG_TAG_REGEX = /<img[^>]*>/g;
+const IMG_TAG_REGEX = /<img[^>]*>/gu;
 const SPARSE_CONTENT_THRESHOLD = 50;
 
 async function extractPdfContent(buffer: Uint8Array): Promise<string> {
@@ -82,7 +83,6 @@ async function resolveContent(
     return markdown;
   }
   const reader =
-    // biome-ignore lint/suspicious/noUnnecessaryConditions: defensive fallback preserves the optional provider contract at runtime
     (
       await fetchJinaReader(url, {
         maxResponseBytes: context.options.maxDownloadBytes,
@@ -127,7 +127,6 @@ async function buildResultFromHtml(
         maxResponseBytes: context.options.maxDownloadBytes,
         signal,
       });
-      // biome-ignore lint/suspicious/noUnnecessaryConditions: optional chaining on null yields undefined; ?? normalizes to the callback's null contract
       return feed?.content ?? null;
     },
     signal

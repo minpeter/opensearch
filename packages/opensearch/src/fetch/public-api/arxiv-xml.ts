@@ -1,8 +1,8 @@
-const ARXIV_ENTRY_REGEX = /<entry\b[\s\S]*?<\/entry>/g;
-const ARXIV_ID_REGEX = /<id\b[^>]*>([\s\S]*?)<\/id>/;
-const ARXIV_SUMMARY_REGEX = /<summary\b[^>]*>([\s\S]*?)<\/summary>/;
-const ARXIV_TITLE_REGEX = /<title\b[^>]*>([\s\S]*?)<\/title>/;
-const XML_SPACE_REGEX = /\s+/g;
+const ARXIV_ENTRY_REGEX = /<entry\b[\s\S]*?<\/entry>/gu;
+const ARXIV_ID_REGEX = /<id\b[^>]*>(?<id>[\s\S]*?)<\/id>/u;
+const ARXIV_SUMMARY_REGEX = /<summary\b[^>]*>(?<summary>[\s\S]*?)<\/summary>/u;
+const ARXIV_TITLE_REGEX = /<title\b[^>]*>(?<title>[\s\S]*?)<\/title>/u;
+const XML_SPACE_REGEX = /\s+/gu;
 const XML_ENTITIES = {
   "&amp;": "&",
   "&apos;": "'",

@@ -6,7 +6,8 @@ import {
 import { getHttpStatus } from "../providers/shared/error.ts";
 import { mapWithConcurrency } from "./concurrency.ts";
 import { DEFAULT_MAX_CHARACTERS } from "./config.ts";
-import { createFetchResult, type FetchResult } from "./result.ts";
+import type { FetchResult } from "./result.ts";
+import { createFetchResult } from "./result.ts";
 
 type FetchFallback = (url: string) => Promise<FetchResult>;
 type FetchFallbackObserver = (url: string, error: Error) => void;

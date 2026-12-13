@@ -10,15 +10,12 @@
     "search",
     "websearch"
   ],
-  "license": "MIT",
-  "engines": {
-    "node": ">=22"
-  },
   "repository": {
     "type": "git",
     "url": "https://github.com/minpeter/opensearch",
     "directory": "packages/opensearch-mcp"
   },
+  "license": "MIT",
   "type": "module",
   "bin": {
     "opensearch-mcp": "out/index.js"
@@ -26,23 +23,26 @@
   "files": [
     "out"
   ],
-  "publishConfig": {
-    "access": "public",
-    "provenance": true
-  },
   "scripts": {
+    "attw": "attw --pack . --profile esm-only",
     "build": "tsdown",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
     "check": "ultracite check",
     "fix": "ultracite fix",
+    "start": "node out/index.js",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary",
-    "attw": "attw --pack . --profile esm-only",
-    "start": "node out/index.js"
+    "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "@minpeter/opensearch": "^0.1.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

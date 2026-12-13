@@ -1,10 +1,8 @@
 import { readResponseText } from "../../response-body.ts";
 import { composeAbortSignal } from "../shared/abort.ts";
 import { ProviderHttpError } from "../shared/error.ts";
-import {
-  getTinyFishApiKeyAttemptOrder,
-  type TinyFishApiKeyPool,
-} from "./api-key-pool.ts";
+import type { TinyFishApiKeyPool } from "./api-key-pool.ts";
+import { getTinyFishApiKeyAttemptOrder } from "./api-key-pool.ts";
 
 export const TINYFISH_TIMEOUT_MS = 30_000;
 const TINYFISH_ERROR_DETAIL_MAX_CHARACTERS = 4096;

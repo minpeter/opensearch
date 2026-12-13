@@ -2,7 +2,7 @@ import { SearchEngineError } from "../search/errors.ts";
 import type { SearchProvider } from "../search/types.ts";
 import type { BenchQuery, Clock, ProbeOutcome } from "./types.ts";
 
-const TIMEOUT_MESSAGE_PATTERN = /timed?\s*out|timeout|aborted|ETIMEDOUT/i;
+const TIMEOUT_MESSAGE_PATTERN = /timed?\s*out|timeout|aborted|ETIMEDOUT/iu;
 const DEFAULT_CONCURRENCY = 4;
 
 const defaultClock: Clock = {

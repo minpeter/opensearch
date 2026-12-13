@@ -3,10 +3,10 @@ import {
   assertSafeHttpUrl,
   NetworkPolicyError,
 } from "../node/network-policy.ts";
+import type { WreqLoader } from "../node/tls-executor.ts";
 import {
   fetchViaTlsImpersonation,
   tlsImpersonationEnabled,
-  type WreqLoader,
 } from "../node/tls-executor.ts";
 
 function streamOf(content: string): ReadableStream<Uint8Array> {

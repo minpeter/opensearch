@@ -1,11 +1,12 @@
 import { z } from "zod";
-import { createFetchResult, type FetchResult } from "../result.ts";
+import type { FetchResult } from "../result.ts";
+import { createFetchResult } from "../result.ts";
 import { getJson } from "./http.ts";
 import type { PublicApiRoute } from "./registry.ts";
 
 const HN_ID_RADIX = 10;
 const MAX_HN_STORIES = 10;
-const DIGITS_REGEX = /^\d+$/;
+const DIGITS_REGEX = /^\d+$/u;
 
 const hnItemSchema = z.object({
   by: z.string().optional(),

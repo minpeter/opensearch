@@ -1,8 +1,5 @@
-import {
-  createOpenSearchWithRuntime,
-  type OpenSearchClient,
-  type OpenSearchOptions,
-} from "./client.ts";
+import type { OpenSearchClient, OpenSearchOptions } from "./client.ts";
+import { createOpenSearchWithRuntime } from "./client.ts";
 import { createCodeSearchService } from "./code-search/service.ts";
 import type {
   CodeSearchOptions,
@@ -11,11 +8,8 @@ import type {
 import { processEnvironmentReader } from "./environment.ts";
 import { exaMcpFetchProvider } from "./fetch/exa-mcp-provider.ts";
 import { createLocalFetch } from "./fetch/local.ts";
-import {
-  createFetchService,
-  type FetchOptions,
-  type FetchResult,
-} from "./fetch.ts";
+import type { FetchOptions, FetchResult } from "./fetch.ts";
+import { createFetchService } from "./fetch.ts";
 import { createFetchUrlValidator } from "./node/network-policy.ts";
 import { getNodeSearchProviders } from "./search/node-providers.ts";
 import type { SearchResult } from "./search/types.ts";
@@ -31,7 +25,6 @@ export type {
   OpenSearchObservabilityOptions,
   OpenSearchOptions,
 } from "./client.ts";
-// biome-ignore lint/performance/noBarrelFile: this Node entrypoint intentionally mirrors the edge package surface.
 export {
   CODE_SEARCH_PROVIDER_NAMES,
   type CodeSearchMatch,
