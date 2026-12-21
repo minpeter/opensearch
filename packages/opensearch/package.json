@@ -48,8 +48,8 @@
     "verify:edge": "node scripts/verify-edge.mjs"
   },
   "dependencies": {
-    "@cfworker/json-schema": "^4.1.8",
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@cfworker/json-schema": "^4.1.9",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@mozilla/readability": "^0.6.0",
     "cheerio": "^1.2.0",
     "jsdom": "^31.3.0",
