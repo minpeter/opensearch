@@ -34,16 +34,16 @@
     "release": "pnpm build && pnpm tegami publish"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.5",
-    "@biomejs/biome": "2.6.10",
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@biomejs/biome": "2.6.11",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.12",
     "@types/turndown": "^5.0.6",
     "@vitest/coverage-v8": "^4.1.12",
-    "tegami": "^1.5.0",
+    "tegami": "^1.5.1",
     "tsdown": "^0.23.10",
-    "turbo": "^2.11.14",
-    "typescript": "^7.0.2",
+    "turbo": "^2.11.17",
+    "typescript": "^7.1.2",
     "ultracite": "8.3.2",
     "vitest": "^4.1.12"
   }
