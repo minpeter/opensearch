@@ -1,6 +1,3 @@
-import { readFileSync } from "node:fs";
-import { homedir } from "node:os";
-import { join } from "node:path";
 import { asSchema } from "ai";
 import { describe, expect, test, vi } from "vitest";
 import type { z } from "zod";
@@ -52,26 +49,18 @@ interface ChatCompletionResponse {
 }
 
 function loadLeaselineConfig(): LeaselineConfig {
-  const configPath = join(homedir(), ".config/opencode/opencode.json");
-  const parsed = JSON.parse(readFileSync(configPath, "utf8")) as {
-    readonly providers?: {
-      readonly leaseline?: {
-        readonly settings?: {
-          readonly apiKey?: string;
-          readonly baseURL?: string;
-        };
-      };
-    };
-  };
-  const settings = parsed.providers?.leaseline?.settings;
-  const apiKey = settings?.apiKey ?? process.env.LEASELINE_API_KEY;
-  const baseURL = settings?.baseURL ?? process.env.LEASELINE_BASE_URL;
+  const apiKey = process.env.LEASELINE_API_KEY?.trim();
+  const baseURL = process.env.LEASELINE_BASE_URL?.trim();
   if (!(apiKey && baseURL)) {
     throw new Error(
-      "Missing Leaseline apiKey/baseURL in ~/.config/opencode/opencode.json or LEASELINE_API_KEY/LEASELINE_BASE_URL"
+      "Set LEASELINE_API_KEY and LEASELINE_BASE_URL environment variables when RUN_LIVE_LEASELINE=1."
     );
   }
-  return { apiKey, baseURL };
+  const parsedUrl = new URL(baseURL);
+  if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") {
+    throw new Error("LEASELINE_BASE_URL must use http:// or https://.");
+  }
+  return { apiKey, baseURL: parsedUrl.toString() };
 }
 
 function buildOpenAiToolsFromAiSdk() {
