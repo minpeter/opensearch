@@ -6,6 +6,8 @@ export const MAX_CODE_SEARCH_RESULTS = 30;
 export const MAX_FETCH_URLS = 10;
 export const MAX_SEARCH_RESULTS = 15;
 
+const HTTP_PROTOCOL_PATTERN = /^https?$/u;
+
 export const CODE_SEARCH_PROVIDER_NAMES = [
   "exa-code",
   "github",
@@ -39,46 +41,144 @@ const SEARCH_ENGINE_NAMES = [
   "You",
 ] as const;
 
-const searchResultCountSchema = z.int().positive().max(MAX_SEARCH_RESULTS);
-const codeSearchResultCountSchema = z
-  .int()
-  .positive()
-  .max(MAX_CODE_SEARCH_RESULTS);
+function isValidRegex(pattern: string): boolean {
+  try {
+    return Boolean(new RegExp(pattern, "u"));
+  } catch {
+    return false;
+  }
+}
 
-export const codeSearchInputSchema = z.strictObject({
-  language: z.string().trim().min(1).optional(),
-  numResults: codeSearchResultCountSchema.optional(),
-  path: z.string().trim().min(1).optional(),
-  query: z.string().trim().min(1),
-  repo: z.string().trim().min(1).optional(),
-  sources: z.array(z.enum(CODE_SEARCH_PROVIDER_NAMES)).min(1).optional(),
-  useRegexp: z.boolean().optional(),
-});
+function compareStrings(left: string, right: string): number {
+  if (left < right) {
+    return -1;
+  }
+  if (left > right) {
+    return 1;
+  }
+  return 0;
+}
+
+const searchResultCountSchema = z.int().min(1).max(MAX_SEARCH_RESULTS);
+const codeSearchResultCountSchema = z.int().min(1).max(MAX_CODE_SEARCH_RESULTS);
+
+const httpUrlSchema = z.url({ protocol: HTTP_PROTOCOL_PATTERN }).refine(
+  (value) => {
+    try {
+      const parsed = new URL(value);
+      return parsed.username === "" && parsed.password === "";
+    } catch {
+      return false;
+    }
+  },
+  { message: "URL must use HTTP or HTTPS without userinfo credentials." }
+);
+
+export const codeSearchInputSchema = z
+  .strictObject({
+    language: z
+      .string()
+      .trim()
+      .min(1)
+      .optional()
+      .describe(
+        "Optional programming language filter, for example TypeScript or Go."
+      ),
+    numResults: codeSearchResultCountSchema
+      .optional()
+      .describe(
+        "Maximum file-level results to return (integer 1-30, default: 10)."
+      ),
+    path: z
+      .string()
+      .trim()
+      .min(1)
+      .optional()
+      .describe(
+        "Optional file path or provider-supported path pattern, for example src/server/."
+      ),
+    query: z
+      .string()
+      .trim()
+      .min(1)
+      .describe(
+        "Code, symbol, API, error text, or regular-expression query (non-empty)."
+      ),
+    repo: z
+      .string()
+      .trim()
+      .min(1)
+      .optional()
+      .describe(
+        "Optional repository filter in owner/repo format, for example vercel/ai."
+      ),
+    sources: z
+      .array(z.enum(CODE_SEARCH_PROVIDER_NAMES))
+      .min(1)
+      .optional()
+      .describe(
+        "Optional code search providers to query (allowed: exa-code, github, grep, sourcegraph). Defaults to all configured providers."
+      ),
+    useRegexp: z
+      .boolean()
+      .optional()
+      .describe(
+        "Set true to interpret query as a regular expression where supported (default: false)."
+      ),
+  })
+  .superRefine((input, ctx) => {
+    if (input.useRegexp && !isValidRegex(input.query)) {
+      ctx.addIssue({
+        code: "custom",
+        message:
+          "query is not a valid regular expression when useRegexp is true.",
+        path: ["query"],
+      });
+    }
+
+    if (
+      input.sources?.every((source) => source === "exa-code") &&
+      (input.repo !== undefined ||
+        input.path !== undefined ||
+        input.useRegexp === true)
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        message:
+          "exa-code does not support repo, path, or useRegexp filters; omit sources or include github, grep, or sourcegraph.",
+        path: ["sources"],
+      });
+    }
+  });
 
 export const webSearchInputSchema = z.strictObject({
   numResults: searchResultCountSchema
     .optional()
-    .describe("Number of search results to return (default: 5, range: 1-15)."),
+    .describe("Maximum search results to return (integer 1-15, default: 5)."),
   query: z
     .string()
+    .trim()
+    .min(1)
     .describe(
-      "Natural language search query. Describe the ideal page, not just keywords."
+      "Natural language web search query describing the topic, fact, or ideal page (non-empty)."
     ),
 });
 
-export const webFetchInputSchema = z.object({
+export const webFetchInputSchema = z.strictObject({
   maxCharacters: z
     .int()
-    .positive()
+    .min(1)
     .optional()
     .describe(
-      "Maximum characters to extract per page (must be a positive number, default: 12000)."
+      "Maximum characters of extracted markdown to return per page (positive integer, default: 12000)."
     ),
   urls: z
-    .array(z.url())
+    .array(httpUrlSchema)
     .min(1)
     .max(MAX_FETCH_URLS)
-    .describe("URLs to read. Batch multiple URLs in one call."),
+    .describe(
+      "One to ten public HTTP/HTTPS URLs to fetch as markdown (batch multiple URLs in one call; no userinfo credentials)."
+    ),
 });
 
 const codeSearchMatchSchema = z.object({
@@ -114,6 +214,33 @@ const webFetchResultSchema = z.object({
 export const codeSearchOutputSchema = z.array(codeSearchResultSchema);
 export const webSearchOutputSchema = z.array(webSearchResultSchema);
 export const webFetchOutputSchema = z.array(webFetchResultSchema);
+
+export function canonicalizeJsonValue(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    return value.map((item) => canonicalizeJsonValue(item));
+  }
+  if (value !== null && typeof value === "object") {
+    const entries = Object.entries(value as Record<string, unknown>)
+      .filter(([, entryValue]) => entryValue !== undefined)
+      .sort(([leftKey], [rightKey]) => compareStrings(leftKey, rightKey));
+    const result: Record<string, unknown> = {};
+    for (const [key, entryValue] of entries) {
+      result[key] = canonicalizeJsonValue(entryValue);
+    }
+    return result;
+  }
+  return value;
+}
+
+export function toCanonicalInputJsonSchema(
+  schema: z.ZodType
+): Record<string, unknown> {
+  const jsonSchema = z.toJSONSchema(schema, {
+    io: "input",
+    target: "draft-2020-12",
+  });
+  return canonicalizeJsonValue(jsonSchema) as Record<string, unknown>;
+}
 
 export interface CodeSearchInput {
   readonly language?: string;

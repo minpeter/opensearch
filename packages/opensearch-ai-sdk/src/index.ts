@@ -29,6 +29,8 @@ export type {
   OpenSearchOptions,
   SearchResult,
 } from "@minpeter/opensearch";
+export type { ToolValidationIssue } from "./tool-factory.ts";
+export { OpenSearchToolValidationError } from "./tool-factory.ts";
 export type {
   CodeSearchInput,
   WebFetchInput,
@@ -38,6 +40,11 @@ export {
   CODE_SEARCH_PROVIDER_NAMES,
   codeSearchInputSchema,
   codeSearchOutputSchema,
+  toCanonicalInputJsonSchema,
+  webFetchInputSchema,
+  webFetchOutputSchema,
+  webSearchInputSchema,
+  webSearchOutputSchema,
 } from "./tool-schemas.ts";
 
 export type CreateOpenSearch = SharedCreateOpenSearch<
