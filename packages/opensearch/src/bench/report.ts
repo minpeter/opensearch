@@ -197,8 +197,7 @@ const HIGHER_IS_BETTER = ["successRate", "fillRate", "qualityScore"] as const;
 const LOWER_IS_BETTER = ["rateLimitRate", "timeoutRate"] as const;
 
 type TrackedMetric =
-  | (typeof HIGHER_IS_BETTER)[number]
-  | (typeof LOWER_IS_BETTER)[number];
+  (typeof HIGHER_IS_BETTER)[number] | (typeof LOWER_IS_BETTER)[number];
 
 /**
  * Compare a live report against a baseline and flag meaningful drift. Intended

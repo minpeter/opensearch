@@ -41,10 +41,7 @@ export type SearchResult = z.infer<typeof searchResultSchema>;
 export type ParsedResult = Omit<SearchResult, "engine">;
 
 export type EngineFailureKind =
-  | "blocked"
-  | "misconfigured"
-  | "no-results"
-  | "transient";
+  "blocked" | "misconfigured" | "no-results" | "transient";
 
 export interface SearchProvider {
   readonly name: SearchEngineName;

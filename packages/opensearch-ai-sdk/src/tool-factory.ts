@@ -149,7 +149,7 @@ export function createOpenSearchToolsForRuntime<
   const client = resolveClient(runtime, options);
   const tools = {
     web_search: createWebSearchToolForClient(client),
-    web_fetch: createWebFetchToolForClient(client),
+    web_fetch: createWebFetchToolForClient<TFetchResult>(client),
     code_search: createCodeSearchToolForClient(client),
   } satisfies OpenSearchToolSet<TSearchResult, TFetchResult, TCodeSearchResult>;
 
@@ -194,7 +194,9 @@ export function createWebFetchToolForRuntime<
   runtime: OpenSearchToolRuntime<TClient, TOpenSearchOptions>,
   options: OpenSearchToolsOptions<TClient, TOpenSearchOptions> = {}
 ): WebFetchTool<TFetchResult> {
-  return createWebFetchToolForClient(resolveClient(runtime, options));
+  return createWebFetchToolForClient<TFetchResult>(
+    resolveClient(runtime, options)
+  );
 }
 
 function resolveClient<
