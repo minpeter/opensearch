@@ -1,11 +1,7 @@
 export type OpenSearchOperation = "code_search" | "fetch" | "search";
 
 export type OpenSearchFailureKind =
-  | "blocked"
-  | "misconfigured"
-  | "no-results"
-  | "transient"
-  | "unknown";
+  "blocked" | "misconfigured" | "no-results" | "transient" | "unknown";
 
 export interface OpenSearchErrorDetails {
   readonly name: string;
