@@ -371,19 +371,33 @@ describe("MCP tool schema conformance", () => {
       expect(badSourcePayload.error.message).toContain("sourcegraph");
       expect(harness.clientMock.codeSearch).not.toHaveBeenCalled();
 
-      const badRegexResult = await harness.mcpClient.callTool({
-        arguments: { query: "[unclosed", useRegexp: true },
+      const controlCharQueryResult = await harness.mcpClient.callTool({
+        arguments: { query: "foo\u0000bar", useRegexp: true },
         name: "code_search",
       });
-      expect(badRegexResult.isError).toBe(true);
-      const badRegexPayload = parseErrorPayload(
-        badRegexResult as {
+      expect(controlCharQueryResult.isError).toBe(true);
+      const controlCharPayload = parseErrorPayload(
+        controlCharQueryResult as {
           content: { text?: string; type: string }[];
           isError?: boolean;
         }
       );
-      expect(badRegexPayload.error.code).toBe("VALIDATION_ERROR");
-      expect(badRegexPayload.error.message).toContain("regular expression");
+      expect(controlCharPayload.error.code).toBe("VALIDATION_ERROR");
+      expect(controlCharPayload.error.message).toContain("control");
+      expect(harness.clientMock.codeSearch).not.toHaveBeenCalled();
+
+      const overlongQueryResult = await harness.mcpClient.callTool({
+        arguments: { query: "a".repeat(1001), useRegexp: true },
+        name: "code_search",
+      });
+      expect(overlongQueryResult.isError).toBe(true);
+      const overlongPayload = parseErrorPayload(
+        overlongQueryResult as {
+          content: { text?: string; type: string }[];
+          isError?: boolean;
+        }
+      );
+      expect(overlongPayload.error.code).toBe("VALIDATION_ERROR");
       expect(harness.clientMock.codeSearch).not.toHaveBeenCalled();
 
       const incompatibleResult = await harness.mcpClient.callTool({
@@ -441,8 +455,71 @@ describe("MCP tool schema conformance", () => {
       expect(payload.error.message).not.toContain("\u001B");
       expect(payload.error.message).not.toContain("\u202E");
       expect(payload.error.message).toContain("...");
+
+      const protoKeyResult = await harness.mcpClient.callTool({
+        arguments: { constructor: "evil", query: "hello" },
+        name: "web_search",
+      });
+      expect(protoKeyResult.isError).toBe(true);
+      const protoKeyPayload = parseErrorPayload(
+        protoKeyResult as {
+          content: { text?: string; type: string }[];
+          isError?: boolean;
+        }
+      );
+      expect(protoKeyPayload.error.code).toBe("VALIDATION_ERROR");
+      expect(protoKeyPayload.error.message).toContain('"constructor"');
+      expect(protoKeyPayload.error.message).not.toContain("did you mean");
+      expect(protoKeyPayload.error.message).not.toContain("native code");
     } finally {
       await harness.close();
+    }
+  });
+
+  it("forwards valid remote RE2/Sourcegraph regexes and surfaces provider regex errors cleanly", async () => {
+    const harness = await createConnectedHarness();
+    try {
+      const re2Queries = ["(?i)todo", "foo\\-bar", "(?P<n>a)", "interface{}"];
+      for (const query of re2Queries) {
+        // biome-ignore lint/performance/noAwaitInLoops: sequential verification of distinct queries
+        const result = await harness.mcpClient.callTool({
+          arguments: { query, useRegexp: true },
+          name: "code_search",
+        });
+        expect(result.isError).toBeUndefined();
+        expect(harness.clientMock.codeSearch).toHaveBeenCalledWith(query, {
+          numResults: 10,
+          useRegexp: true,
+        });
+      }
+    } finally {
+      await harness.close();
+    }
+
+    const providerRegexError = Object.assign(
+      new Error("invalid regexp syntax: missing closing ]"),
+      { status: 400 }
+    );
+    const errorHarness = await createConnectedHarness({
+      codeSearch: vi.fn().mockRejectedValue(providerRegexError),
+    });
+    try {
+      const result = await errorHarness.mcpClient.callTool({
+        arguments: { query: "[unclosed", useRegexp: true },
+        name: "code_search",
+      });
+      expect(result.isError).toBe(true);
+      const payload = parseErrorPayload(
+        result as {
+          content: { text?: string; type: string }[];
+          isError?: boolean;
+        }
+      );
+      expect(payload.error.code).toBe("VALIDATION_ERROR");
+      expect(payload.error.retryable).toBe(true);
+      expect(payload.error.message).toContain("invalid regexp syntax");
+    } finally {
+      await errorHarness.close();
     }
   });
 
@@ -568,5 +645,45 @@ describe("MCP tool schema conformance", () => {
     );
     expect(timeout.error.code).toBe("UPSTREAM_TIMEOUT");
     expect(timeout.error.retryable).toBe(true);
+
+    const fetchNetworkTypeError = parseErrorPayload(
+      createToolErrorResponse(
+        "web_fetch",
+        "Fetch",
+        new TypeError("fetch failed")
+      )
+    );
+    expect(fetchNetworkTypeError.error.code).toBe("UPSTREAM_UNAVAILABLE");
+    expect(fetchNetworkTypeError.error.retryable).toBe(true);
+
+    const urlWith403 = parseErrorPayload(
+      createToolErrorResponse(
+        "web_fetch",
+        "Fetch",
+        new Error("Failed to fetch https://example.com/posts/403-guide")
+      )
+    );
+    expect(urlWith403.error.code).toBe("UPSTREAM_UNAVAILABLE");
+    expect(urlWith403.error.retryable).toBe(true);
+
+    const explicitStatus403 = parseErrorPayload(
+      createToolErrorResponse(
+        "web_fetch",
+        "Fetch",
+        Object.assign(new Error("Access denied"), { statusCode: 403 })
+      )
+    );
+    expect(explicitStatus403.error.code).toBe("AUTH_SCOPE_DENIED");
+    expect(explicitStatus403.error.retryable).toBe(false);
+
+    const explicitStatus429 = parseErrorPayload(
+      createToolErrorResponse(
+        "code_search",
+        "Code search",
+        Object.assign(new Error("Slow down"), { status: 429 })
+      )
+    );
+    expect(explicitStatus429.error.code).toBe("RATE_LIMITED");
+    expect(explicitStatus429.error.retryable).toBe(true);
   });
 });

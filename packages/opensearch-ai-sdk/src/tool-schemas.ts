@@ -2,11 +2,15 @@ import { z } from "zod";
 
 export const DEFAULT_CODE_SEARCH_RESULT_COUNT = 10;
 export const DEFAULT_SEARCH_RESULT_COUNT = 5;
+export const MAX_CODE_SEARCH_QUERY_LENGTH = 1000;
 export const MAX_CODE_SEARCH_RESULTS = 30;
 export const MAX_FETCH_URLS = 10;
 export const MAX_SEARCH_RESULTS = 15;
 
 const HTTP_PROTOCOL_PATTERN = /^https?$/u;
+const HAS_CONTROL_CHAR_PATTERN =
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: intentional rejection of ASCII control characters in query strings
+  /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/u;
 
 export const CODE_SEARCH_PROVIDER_NAMES = [
   "exa-code",
@@ -40,14 +44,6 @@ const SEARCH_ENGINE_NAMES = [
   "Valyu",
   "You",
 ] as const;
-
-function isValidRegex(pattern: string): boolean {
-  try {
-    return Boolean(new RegExp(pattern, "u"));
-  } catch {
-    return false;
-  }
-}
 
 function compareStrings(left: string, right: string): number {
   if (left < right) {
@@ -101,6 +97,10 @@ export const codeSearchInputSchema = z
       .string()
       .trim()
       .min(1)
+      .max(MAX_CODE_SEARCH_QUERY_LENGTH)
+      .refine((value) => !HAS_CONTROL_CHAR_PATTERN.test(value), {
+        message: "query must not contain ASCII control characters.",
+      })
       .describe(
         "Code, symbol, API, error text, or regular-expression query (non-empty)."
       ),
@@ -127,15 +127,6 @@ export const codeSearchInputSchema = z
       ),
   })
   .superRefine((input, ctx) => {
-    if (input.useRegexp && !isValidRegex(input.query)) {
-      ctx.addIssue({
-        code: "custom",
-        message:
-          "query is not a valid regular expression when useRegexp is true.",
-        path: ["query"],
-      });
-    }
-
     if (
       input.sources?.every((source) => source === "exa-code") &&
       (input.repo !== undefined ||

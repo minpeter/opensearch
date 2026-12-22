@@ -16,6 +16,7 @@ const textContentType = "text" as const;
 export const MAX_FETCH_URLS = 10;
 export const DEFAULT_CODE_SEARCH_RESULT_COUNT = 10;
 export const DEFAULT_SEARCH_RESULT_COUNT = 5;
+export const MAX_CODE_SEARCH_QUERY_LENGTH = 1000;
 export const MAX_CODE_SEARCH_RESULTS = 30;
 export const MAX_SEARCH_RESULTS = 15;
 const MAX_ECHO_LENGTH = 40;
@@ -29,16 +30,40 @@ const BIDI_AND_ZERO_WIDTH_PATTERN =
   /[\u061C\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/gu;
 // biome-ignore lint/suspicious/noControlCharactersInRegex: intentional stripping of ASCII control characters from untrusted text
 const CONTROL_CHAR_PATTERN = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/gu;
+const HAS_CONTROL_CHAR_PATTERN =
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: intentional rejection of ASCII control characters in query strings
+  /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/u;
 const WHITESPACE_COLLAPSE_PATTERN = /\s+/gu;
+const URL_PATTERN = /https?:\/\/\S+/giu;
+const EXPLICIT_HTTP_STATUS_PATTERN =
+  /\b(?:http|status(?:\s+code)?)\s*[:=]?\s*(?<status>\d{3})\b/iu;
 
 const RATE_LIMIT_PATTERN =
-  /\b(?:429|rate[- ]?limit|too many requests|quota)\b/iu;
+  /\b(?:rate[- ]?limit(?:ed)?|too many requests|quota)\b/iu;
 const AUTH_ERROR_PATTERN =
-  /\b(?:401|403|unauthorized|forbidden|requires a token|api key|github_token|gh_token)\b/iu;
+  /\b(?:unauthorized|forbidden|requires a token|api key|github_token|gh_token)\b/iu;
 const TIMEOUT_ERROR_PATTERN =
   /\b(?:timeout|timed out|abort(?:ed)?|etimedout)\b/iu;
-const NOT_FOUND_PATTERN = /\b(?:404|not found|no results)\b/iu;
-const BLOCKED_ERROR_PATTERN = /\b(?:451|blocked|captcha|cloudflare)\b/iu;
+const NOT_FOUND_PATTERN = /\b(?:not found|no results)\b/iu;
+const BLOCKED_ERROR_PATTERN = /\b(?:blocked|captcha|cloudflare)\b/iu;
+
+const TIMEOUT_ERROR_CODES = new Set([
+  "ABORT_ERR",
+  "ETIMEDOUT",
+  "UND_ERR_BODY_TIMEOUT",
+  "UND_ERR_CONNECT_TIMEOUT",
+  "UND_ERR_HEADERS_TIMEOUT",
+]);
+const NETWORK_UNAVAILABLE_CODES = new Set([
+  "EAI_AGAIN",
+  "ECONNREFUSED",
+  "ECONNRESET",
+  "EHOSTUNREACH",
+  "ENETUNREACH",
+  "ENOTFOUND",
+  "EPIPE",
+  "UND_ERR_SOCKET",
+]);
 
 const UNKNOWN_KEY_SUGGESTIONS: Readonly<
   Record<string, Readonly<Record<string, string>>>
@@ -111,14 +136,6 @@ export interface SearchToolResultItem {
   url: string;
 }
 
-function isValidRegex(pattern: string): boolean {
-  try {
-    return Boolean(new RegExp(pattern, "u"));
-  } catch {
-    return false;
-  }
-}
-
 function compareStrings(left: string, right: string): number {
   if (left < right) {
     return -1;
@@ -171,6 +188,10 @@ export const codeSearchInputSchema = z
       .string()
       .trim()
       .min(1)
+      .max(MAX_CODE_SEARCH_QUERY_LENGTH)
+      .refine((value) => !HAS_CONTROL_CHAR_PATTERN.test(value), {
+        message: "query must not contain ASCII control characters.",
+      })
       .describe(
         "Code, symbol, API, error text, or regular-expression query (non-empty)."
       ),
@@ -197,15 +218,6 @@ export const codeSearchInputSchema = z
       ),
   })
   .superRefine((input, ctx) => {
-    if (input.useRegexp && !isValidRegex(input.query)) {
-      ctx.addIssue({
-        code: "custom",
-        message:
-          "query is not a valid regular expression when useRegexp is true.",
-        path: ["query"],
-      });
-    }
-
     if (
       input.sources?.every((source) => source === "exa-code") &&
       (input.repo !== undefined ||
@@ -456,10 +468,15 @@ function formatValidationIssue(
   const path = formatIssuePath(issue.path);
 
   if (issue.code === "unrecognized_keys") {
-    const suggestions = UNKNOWN_KEY_SUGGESTIONS[toolName] ?? {};
+    const suggestions = Object.hasOwn(UNKNOWN_KEY_SUGGESTIONS, toolName)
+      ? UNKNOWN_KEY_SUGGESTIONS[toolName]
+      : undefined;
     const hints = issue.keys.map((rawKey) => {
       const safeKey = sanitizeUntrustedText(rawKey, MAX_ECHO_LENGTH);
-      const suggestion = suggestions[rawKey];
+      const suggestion =
+        suggestions && Object.hasOwn(suggestions, rawKey)
+          ? suggestions[rawKey]
+          : undefined;
       return suggestion
         ? `"${safeKey}" (did you mean "${suggestion}"?)`
         : `"${safeKey}"`;
@@ -595,10 +612,206 @@ function classifySearchEngineError(
   };
 }
 
+function stripUrls(value: string): string {
+  return value.replace(URL_PATTERN, " ");
+}
+
+function readHttpStatusFromObject(value: unknown): number | undefined {
+  if (typeof value !== "object" || value === null) {
+    return undefined;
+  }
+  const record = value as {
+    readonly status?: unknown;
+    readonly statusCode?: unknown;
+  };
+  for (const candidate of [record.status, record.statusCode]) {
+    if (
+      typeof candidate === "number" &&
+      Number.isInteger(candidate) &&
+      candidate >= 100 &&
+      candidate <= 599
+    ) {
+      return candidate;
+    }
+  }
+  return undefined;
+}
+
+function getHttpStatus(error: unknown): number | undefined {
+  const direct = readHttpStatusFromObject(error);
+  if (direct !== undefined) {
+    return direct;
+  }
+  if (error instanceof Error && error.cause !== undefined) {
+    return readHttpStatusFromObject(error.cause);
+  }
+  return undefined;
+}
+
+function readErrorCodeFromObject(value: unknown): string | undefined {
+  if (typeof value !== "object" || value === null) {
+    return undefined;
+  }
+  const { code } = value as { readonly code?: unknown };
+  return typeof code === "string" && code.length > 0 ? code : undefined;
+}
+
+function getErrorCode(error: unknown): string | undefined {
+  const direct = readErrorCodeFromObject(error);
+  if (direct !== undefined) {
+    return direct;
+  }
+  if (error instanceof Error && error.cause !== undefined) {
+    return readErrorCodeFromObject(error.cause);
+  }
+  return undefined;
+}
+
+function classifyHttpStatus(
+  toolName: string,
+  status: number
+): Omit<StructuredToolError, "message"> {
+  if (status === 400 || status === 422) {
+    return {
+      code: "VALIDATION_ERROR",
+      retry_hint:
+        toolName === "code_search"
+          ? "Check query syntax (including regular expression syntax when useRegexp is true) and filters, then retry."
+          : buildValidationRetryHint(toolName, []),
+      retryable: true,
+    };
+  }
+  if (status === 401 || status === 403) {
+    return {
+      code: "AUTH_SCOPE_DENIED",
+      retry_hint:
+        toolName === "code_search"
+          ? "Omit 'github' from sources to use unauthenticated providers, or configure provider credentials."
+          : "Access was denied by the target or provider. Check credentials or try a public source.",
+      retryable: false,
+    };
+  }
+  if (status === 404) {
+    return {
+      code: "NOT_FOUND",
+      retry_hint:
+        toolName === "web_fetch"
+          ? "Verify the URL exists or discover the current URL with web_search."
+          : "Broaden or rephrase the query and retry.",
+      retryable: false,
+    };
+  }
+  if (status === 408 || status === 504) {
+    return {
+      code: "UPSTREAM_TIMEOUT",
+      retry_hint:
+        toolName === "web_fetch"
+          ? "Retry with fewer URLs or a smaller maxCharacters limit."
+          : "Retry shortly or simplify the query.",
+      retryable: true,
+    };
+  }
+  if (status === 409) {
+    return {
+      code: "CONFLICT",
+      retry_hint: "Inspect the upstream conflict and adjust the request.",
+      retryable: false,
+    };
+  }
+  if (status === 429) {
+    return {
+      code: "RATE_LIMITED",
+      retry_hint: "Wait briefly and retry, or reduce request volume.",
+      retryable: true,
+    };
+  }
+  if (status === 451) {
+    return {
+      code: "UPSTREAM_UNAVAILABLE",
+      retry_hint:
+        "The upstream source blocked automated access. Try a different URL or search for an alternative source.",
+      retryable: false,
+    };
+  }
+  return {
+    code: "UPSTREAM_UNAVAILABLE",
+    retry_hint:
+      toolName === "web_fetch"
+        ? "Retry shortly, verify the URL is publicly reachable, or try a different source."
+        : "Upstream provider error. Retry shortly or narrow the request.",
+    retryable: status >= 500,
+  };
+}
+
+function classifyTypeError(
+  toolName: string,
+  error: TypeError
+): Omit<StructuredToolError, "message"> {
+  const errorCode = getErrorCode(error);
+  if (
+    errorCode === "ERR_INVALID_URL" ||
+    error.message.startsWith("Fetch URL ")
+  ) {
+    return {
+      code: "VALIDATION_ERROR",
+      retry_hint: buildValidationRetryHint(toolName, []),
+      retryable: true,
+    };
+  }
+  if (errorCode && TIMEOUT_ERROR_CODES.has(errorCode)) {
+    return {
+      code: "UPSTREAM_TIMEOUT",
+      retry_hint:
+        toolName === "web_fetch"
+          ? "Retry with fewer URLs or a smaller maxCharacters limit."
+          : "Retry shortly or simplify the query.",
+      retryable: true,
+    };
+  }
+  return {
+    code: "UPSTREAM_UNAVAILABLE",
+    retry_hint:
+      toolName === "web_fetch"
+        ? "Network request failed while fetching URL. Retry shortly or verify the host is reachable."
+        : "Upstream network request failed. Retry shortly.",
+    retryable: true,
+  };
+}
+
+function classifyNetworkErrorCode(
+  toolName: string,
+  errorCode: string | undefined
+): Omit<StructuredToolError, "message"> | undefined {
+  if (!errorCode) {
+    return undefined;
+  }
+  if (TIMEOUT_ERROR_CODES.has(errorCode)) {
+    return {
+      code: "UPSTREAM_TIMEOUT",
+      retry_hint:
+        toolName === "web_fetch"
+          ? "Retry with fewer URLs or a smaller maxCharacters limit."
+          : "Retry shortly or simplify the query.",
+      retryable: true,
+    };
+  }
+  if (NETWORK_UNAVAILABLE_CODES.has(errorCode)) {
+    return {
+      code: "UPSTREAM_UNAVAILABLE",
+      retry_hint:
+        toolName === "web_fetch"
+          ? "Network request failed while fetching URL. Retry shortly or verify the host is reachable."
+          : "Upstream network request failed. Retry shortly.",
+      retryable: true,
+    };
+  }
+  return undefined;
+}
+
 function classifyKnownError(
   toolName: string,
   error: unknown,
-  sanitizedMessage: string
+  urlSafeMessage: string
 ): Omit<StructuredToolError, "message"> | undefined {
   if (error instanceof z.ZodError) {
     const issues = error.issues.map((issue) =>
@@ -608,14 +821,6 @@ function classifyKnownError(
       code: "VALIDATION_ERROR",
       issues,
       retry_hint: buildValidationRetryHint(toolName, issues),
-      retryable: true,
-    };
-  }
-
-  if (error instanceof TypeError) {
-    return {
-      code: "VALIDATION_ERROR",
-      retry_hint: buildValidationRetryHint(toolName, []),
       retryable: true,
     };
   }
@@ -630,7 +835,7 @@ function classifyKnownError(
   }
 
   if (error instanceof SearchExecutionError) {
-    if (NOT_FOUND_PATTERN.test(sanitizedMessage)) {
+    if (NOT_FOUND_PATTERN.test(urlSafeMessage)) {
       return {
         code: "NOT_FOUND",
         retry_hint:
@@ -651,16 +856,37 @@ function classifyKnownError(
     return classifySearchEngineError(error);
   }
 
-  return undefined;
+  const errorName = error instanceof Error ? error.name : "";
+  if (errorName === "AbortError" || errorName === "TimeoutError") {
+    return {
+      code: "UPSTREAM_TIMEOUT",
+      retry_hint:
+        toolName === "web_fetch"
+          ? "Retry with fewer URLs or a smaller maxCharacters limit."
+          : "Retry shortly or simplify the query.",
+      retryable: true,
+    };
+  }
+
+  if (error instanceof TypeError) {
+    return classifyTypeError(toolName, error);
+  }
+
+  const httpStatus = getHttpStatus(error);
+  if (httpStatus !== undefined) {
+    return classifyHttpStatus(toolName, httpStatus);
+  }
+
+  return classifyNetworkErrorCode(toolName, getErrorCode(error));
 }
 
 function classifyMessageError(
   toolName: string,
   errorName: string,
-  sanitizedMessage: string
+  urlSafeMessage: string
 ): Omit<StructuredToolError, "message"> {
   if (errorName === "CodeSearchConfigurationError") {
-    if (AUTH_ERROR_PATTERN.test(sanitizedMessage)) {
+    if (AUTH_ERROR_PATTERN.test(urlSafeMessage)) {
       return {
         code: "AUTH_SCOPE_DENIED",
         retry_hint:
@@ -676,11 +902,16 @@ function classifyMessageError(
     };
   }
 
-  if (
-    errorName === "AbortError" ||
-    errorName === "TimeoutError" ||
-    TIMEOUT_ERROR_PATTERN.test(sanitizedMessage)
-  ) {
+  const explicitStatusText =
+    EXPLICIT_HTTP_STATUS_PATTERN.exec(urlSafeMessage)?.groups?.status;
+  if (explicitStatusText) {
+    const parsedStatus = Number.parseInt(explicitStatusText, 10);
+    if (parsedStatus >= 100 && parsedStatus <= 599) {
+      return classifyHttpStatus(toolName, parsedStatus);
+    }
+  }
+
+  if (TIMEOUT_ERROR_PATTERN.test(urlSafeMessage)) {
     return {
       code: "UPSTREAM_TIMEOUT",
       retry_hint:
@@ -691,7 +922,7 @@ function classifyMessageError(
     };
   }
 
-  if (RATE_LIMIT_PATTERN.test(sanitizedMessage)) {
+  if (RATE_LIMIT_PATTERN.test(urlSafeMessage)) {
     return {
       code: "RATE_LIMITED",
       retry_hint: "Wait briefly and retry, or reduce request volume.",
@@ -699,7 +930,7 @@ function classifyMessageError(
     };
   }
 
-  if (AUTH_ERROR_PATTERN.test(sanitizedMessage)) {
+  if (AUTH_ERROR_PATTERN.test(urlSafeMessage)) {
     return {
       code: "AUTH_SCOPE_DENIED",
       retry_hint:
@@ -710,7 +941,7 @@ function classifyMessageError(
     };
   }
 
-  if (NOT_FOUND_PATTERN.test(sanitizedMessage)) {
+  if (NOT_FOUND_PATTERN.test(urlSafeMessage)) {
     return {
       code: "NOT_FOUND",
       retry_hint:
@@ -721,7 +952,7 @@ function classifyMessageError(
     };
   }
 
-  if (BLOCKED_ERROR_PATTERN.test(sanitizedMessage)) {
+  if (BLOCKED_ERROR_PATTERN.test(urlSafeMessage)) {
     return {
       code: "UPSTREAM_UNAVAILABLE",
       retry_hint:
@@ -745,12 +976,13 @@ function classifyExecutionError(
   error: unknown,
   sanitizedMessage: string
 ): Omit<StructuredToolError, "message"> {
-  const known = classifyKnownError(toolName, error, sanitizedMessage);
+  const urlSafeMessage = stripUrls(sanitizedMessage);
+  const known = classifyKnownError(toolName, error, urlSafeMessage);
   if (known) {
     return known;
   }
   const errorName = error instanceof Error ? error.name : "";
-  return classifyMessageError(toolName, errorName, sanitizedMessage);
+  return classifyMessageError(toolName, errorName, urlSafeMessage);
 }
 
 export function createToolErrorResponse(
