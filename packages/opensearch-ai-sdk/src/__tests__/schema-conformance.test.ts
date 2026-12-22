@@ -226,7 +226,15 @@ describe("AI SDK tool schema conformance", () => {
 
     await expect(
       tools.code_search.execute(
-        { query: "[broken", useRegexp: true },
+        { query: "foo\u0000bar", useRegexp: true },
+        executionOptions
+      )
+    ).rejects.toBeInstanceOf(OpenSearchToolValidationError);
+    expect(client.codeSearch).not.toHaveBeenCalled();
+
+    await expect(
+      tools.code_search.execute(
+        { query: "a".repeat(1001), useRegexp: true },
         executionOptions
       )
     ).rejects.toBeInstanceOf(OpenSearchToolValidationError);
@@ -290,5 +298,39 @@ describe("AI SDK tool schema conformance", () => {
     expect(validationError.message).not.toContain("\u001B");
     expect(validationError.message).not.toContain("\u202E");
     expect(validationError.message).toContain("...");
+
+    let protoCaught: unknown;
+    try {
+      await tools.web_search.execute(
+        { constructor: "evil", query: "hello" } as unknown as { query: string },
+        executionOptions
+      );
+    } catch (error) {
+      protoCaught = error;
+    }
+
+    expect(protoCaught).toBeInstanceOf(OpenSearchToolValidationError);
+    const protoError = protoCaught as OpenSearchToolValidationError;
+    expect(protoError.message).toContain('"constructor"');
+    expect(protoError.message).not.toContain("did you mean");
+    expect(protoError.message).not.toContain("native code");
+  });
+
+  it("forwards valid remote RE2/Sourcegraph regexes with useRegexp: true", async () => {
+    const client = createFakeClient();
+    const tools = createOpenSearchTools({ client });
+    const re2Queries = ["(?i)todo", "foo\\-bar", "(?P<n>a)", "interface{}"];
+
+    for (const query of re2Queries) {
+      // biome-ignore lint/performance/noAwaitInLoops: sequential verification of distinct queries
+      await tools.code_search.execute(
+        { query, useRegexp: true },
+        executionOptions
+      );
+      expect(client.codeSearch).toHaveBeenCalledWith(query, {
+        numResults: 10,
+        useRegexp: true,
+      });
+    }
   });
 });

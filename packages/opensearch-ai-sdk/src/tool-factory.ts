@@ -310,10 +310,15 @@ function formatValidationIssue(
   const path = formatIssuePath(issue.path);
 
   if (issue.code === "unrecognized_keys") {
-    const suggestions = UNKNOWN_KEY_SUGGESTIONS[toolName] ?? {};
+    const suggestions = Object.hasOwn(UNKNOWN_KEY_SUGGESTIONS, toolName)
+      ? UNKNOWN_KEY_SUGGESTIONS[toolName]
+      : undefined;
     const hints = issue.keys.map((rawKey) => {
       const safeKey = sanitizeUntrustedText(rawKey, MAX_ECHO_LENGTH);
-      const suggestion = suggestions[rawKey];
+      const suggestion =
+        suggestions && Object.hasOwn(suggestions, rawKey)
+          ? suggestions[rawKey]
+          : undefined;
       return suggestion
         ? `"${safeKey}" (did you mean "${suggestion}"?)`
         : `"${safeKey}"`;
